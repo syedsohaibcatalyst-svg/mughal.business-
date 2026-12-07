@@ -1,0 +1,127 @@
+/* Optical material tokens. SVG displacement (not blur) supplies refraction. */
+:root {
+  --liquid-wash: rgb(255 255 255 / .025);
+  --liquid-frost: .35px;
+  --liquid-rim-hi: rgb(255 255 255 / .4);
+  --liquid-rim-low: rgb(255 255 255 / .12);
+  --liquid-shadow: rgb(4 18 22 / .2);
+  --liquid-x: 24%; --liquid-y: 0%; --liquid-angle: 135deg;
+  --liquid-bezel: 2px;
+  --liquid-reflect: .08;
+  --liquid-refraction-surface: 14;
+  --liquid-refraction-bar: 12;
+  --liquid-refraction-control: 8;
+  --liquid-refraction-photo: 10;
+  --liquid-time: 420ms;
+}
+.liquid-surface { position: relative; isolation: isolate; }
+.navbar.liquid-surface { position: fixed; }
+.nav-panel.liquid-surface { position: static; }
+.liquid-layer { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; overflow: hidden; }
+[data-liquid-direct]>.liquid-layer>.liquid-refraction { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.liquid-definitions { position: absolute; overflow: hidden; pointer-events: none; }
+.liquid-refraction,.liquid-reflection,.liquid-rim { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.liquid-refraction {
+  background: var(--liquid-wash);
+  -webkit-backdrop-filter: blur(8px) saturate(135%);
+  backdrop-filter: blur(8px) saturate(135%);
+  box-shadow: inset 0 1px 0 #ffffff30,inset 0 -1px 0 #ffffff0d;
+}
+html[data-liquid-renderer="svg-refraction"] .liquid-refraction {
+  backdrop-filter: var(--liquid-filter);
+  -webkit-backdrop-filter: var(--liquid-filter);
+}
+.liquid-reflection {
+  background: radial-gradient(ellipse 60% 95% at var(--liquid-x) var(--liquid-y),#ffffff5c,transparent 65%),
+    linear-gradient(var(--liquid-angle),#ffffff30,transparent 35%,transparent 65%,#ffffff17);
+  opacity: var(--liquid-reflect);
+  transition: opacity var(--liquid-time),background-position var(--liquid-time);
+}
+.liquid-rim {
+  padding: var(--liquid-bezel);
+  background: linear-gradient(var(--liquid-angle),var(--liquid-rim-hi),#ffffff38 17%,#ffffff00 36%,#ffffff0d 53%,#ffffff99 78%,#ffffff26);
+  mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  opacity: .25;
+}
+.liquid-control-layer { --liquid-bezel: 1px; --liquid-reflect: .06; }
+.liquid-interactive { transition: scale var(--liquid-time) cubic-bezier(.2,.8,.2,1),box-shadow var(--liquid-time); }
+.liquid-interactive:hover { --liquid-reflect: .14; box-shadow: 0 6px 18px -14px #0006; }
+.liquid-interactive:active { scale: .99 .98; }
+.liquid-select { position: relative; flex-shrink: 0; }
+.liquid-select>.language { display: inline-flex; gap: 16px; align-items: center; justify-content: space-between; min-width: 130px; }
+.liquid-select-popup { position: absolute; top: calc(100% + 10px); inset-inline-end: 0; min-width: 175px; padding: 8px; border-radius: 12px; color: #142021; background: #edf1eac4; box-shadow: 0 12px 30px #0002; z-index: 60; }
+.liquid-option { padding: 12px 15px; border-radius: 10px; cursor: pointer; font-size: 14px; min-height: 46px; }
+.liquid-option.is-active { background: #1721220a; }
+.liquid-option[aria-selected=true] { font-weight: 700; }
+
+/* Override the old opaque fills; dimensions/grid placement stay unchanged. */
+.navbar.glass { background: #14202145; border: 1px solid #ffffff26; box-shadow: 0 8px 25px #00000012; backdrop-filter: none; -webkit-backdrop-filter: none; overflow: visible; }
+.navbar { --liquid-bezel: 1.5px; --liquid-wash: #ffffff02; --liquid-reflect: .055; }
+.nav-panel>.liquid-layer { display: none; }
+.navbar a:not(.brand) { border-radius: 7px; padding-inline: 11px; }
+.nav-links { gap: 5px; }
+.nav-links a:not(:hover):not(:focus-visible)>.liquid-layer { opacity: 0; }
+.nav-links a:not(:hover):not(:focus-visible):not(.nav-profile-btn) { backdrop-filter: none !important; }
+.nav-links a>.liquid-layer { transition: opacity .25s; }
+.nav-links a:hover { color: inherit; background: #ffffff0d; }
+.nav-links .nav-profile-btn { padding-inline: 16px; border-color: #ffffff26; }
+.nav-links .nav-profile-btn>.liquid-layer { opacity: 1 !important; }
+.navbar.glass[data-tone=light] { color: #142021; background: #f4f2edb3; --liquid-wash: #ffffff02; }
+.navbar[data-tone=light] .language,.navbar[data-tone=light] .menu-toggle { color: #142021; border-color: #17212240; }
+.navbar[data-tone=light] .brand b { color: var(--brand-gold-ink); }
+.language,.menu-toggle { background: transparent; border-color: #ffffff26; border-radius: 8px; }
+.btn.red,.contact-buttons a:first-child { background: var(--gold); color: #142021; border-color: transparent; box-shadow: none; }
+.btn.red:hover,.contact-buttons a:first-child:hover { background: var(--brand-gold-hover); color: #142021; }
+.liquid-surface.btn.outline,.liquid-surface.btn.dark { background: #ffffff04; border-color: #ffffff30; }
+.liquid-surface.btn.outline:hover,.liquid-surface.btn.dark:hover { background: #ffffff12; }
+.service-card.liquid-surface,.expertise-card.liquid-surface { background: #ffffff03; border: 1px solid #ffffff20; box-shadow: 0 8px 20px -18px #0005; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.service-card.liquid-surface:hover,.expertise-card.liquid-surface:hover { transform: none; --liquid-reflect: .12; }
+.service-card p,.expertise-card p { color: #eef4ef; text-shadow: 0 1px 3px #0005; }
+.service-card,.expertise-card { --liquid-bezel: 2px; }
+.soft,.expertise-section {
+  background-color: #213335;
+  background-image: linear-gradient(90deg,#e3f0e009 1px,transparent 1px),linear-gradient(#e3f0e009 1px,transparent 1px),radial-gradient(ellipse at 20% 55%,#69807630,transparent 65%);
+  background-size: 52px 52px,52px 52px,100% 100%;
+}
+.project-card.liquid-surface,.portfolio-card.liquid-surface { --liquid-wash: transparent; --liquid-bezel: 1px; --liquid-reflect: .025; background: transparent; border: 1px solid #ffffff20; box-shadow: 0 12px 28px -22px #14202160; }
+.project-card::after,.portfolio-card::after { background: linear-gradient(0deg,#0b181bcf,rgba(10,22,24,.12) 45%,transparent 80%); }
+.project-card img,.portfolio-card img { transition: none; }
+.project-card:hover img,.portfolio-card:hover img { transform: none; }
+.contact-band.glass { background: #ffffff0a; border: 1px solid #ffffff30; box-shadow: 0 16px 40px -25px #0004; backdrop-filter: none; -webkit-backdrop-filter: none; --liquid-bezel: 2px; }
+.contact-band { color: #12282a; }
+.contact-band h2 { text-shadow: 0 1px 8px #ffffff66; }
+.contact-band p { color: #203638; }
+.contact-band small { color: var(--brand-gold-ink); }
+.contact-buttons a { color: #142021; background: #ffffff18; border-color: #14202130; }
+.contact-buttons a:first-child { background: var(--gold); border-color: transparent; }
+.contact-section {
+  background-image: linear-gradient(105deg,#36524799,#182e3399),url('/images/profile-ongoing-building.jpg');
+  background-size: cover; background-position: center 55%;
+}
+.liquid-surface:focus-visible { outline: 3px solid var(--brand-gold); outline-offset: 5px; }
+@media(max-width:1100px) {
+  .nav-panel.liquid-surface { position: absolute; }
+  .menu-open .nav-panel>.liquid-layer { display: block; }
+  .menu-open .nav-panel { --liquid-wash: #14202155; --liquid-reflect: .055; }
+  .menu-open .nav-panel { background: #253e3c4d; color: #fff; border-color: #ffffff30; box-shadow: 0 16px 35px #0002; backdrop-filter: url(#lg-lens) blur(16px); }
+  .navbar[data-tone=light] .nav-panel { color: #142021; background: #dae8df80; }
+  .nav-links a { padding-inline: 16px; border-radius: 10px; }
+  .nav-links a:hover { background: #ffffff0a; }
+  .liquid-select,.liquid-select>.language { width: 100%; }
+  .liquid-select-popup { position: relative; top: auto; margin-top: 10px; width: 100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .liquid-interactive:active { scale: none; }
+  .liquid-reflection,.liquid-interactive { transition: none; }
+}
+@media(prefers-reduced-transparency:reduce) {
+  .liquid-surface[data-liquid-direct] { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .liquid-refraction { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #edf1e9; }
+  .navbar,.service-card,.expertise-card,.contact-band { color: #142021; }
+  .service-card p,.expertise-card p,.contact-band p,.contact-band small { color: #354541; }
+  .liquid-reflection,.liquid-rim { display: none; }
+  .project-card .liquid-refraction,.portfolio-card .liquid-refraction { background: transparent; }
+}

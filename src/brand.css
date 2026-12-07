@@ -1,0 +1,89 @@
+/* Architectural brand system: audit 31–40. Structure and copy stay in their owners. */
+:root {
+  --brand-gold: #f2b705;
+  --brand-gold-hover: #ffc52e;
+  --brand-gold-light: #f5c65b;
+  --brand-gold-ink: #805b09;
+  --brand-grid: color-mix(in srgb,var(--brand-gold-light) 2.4%,transparent);
+  --brand-ink: #10252f;
+  --brand-slate: #203842;
+  --brand-stone: #f5f4ef;
+  --brand-white: #ffffff;
+  --brand-muted: #526166;
+  --tracking-display: -.02em;
+  --tracking-label: .11em;
+  --type-body: 16px;
+  --type-caption: 12px;
+  --radius-architectural: 12px;
+  --ink: var(--brand-ink);
+  --muted: var(--brand-muted);
+  color: var(--brand-ink);
+  background: var(--brand-stone);
+  font-size: var(--type-body);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+h1,h2,h3,.brand,.footer-brand { font-feature-settings: 'kern' 1, 'liga' 1; }
+h1,h2,h3 { font-weight: 500; }
+.section-heading h2,.copy h3,.home-owner-inner h2,.contact-band h2,
+.profile-lead h2,.closing-inner h2 { letter-spacing: var(--tracking-display); }
+.section-heading>small,.red-kicker,.home-owner-inner small,.contact-band small,
+.eyebrow,.hero-refined .eyebrow,.hero-feature>small,.project-info span,
+.portfolio-overlay>span,.statement-inner small,.image-label {
+  font-size: var(--type-caption); letter-spacing: var(--tracking-label); line-height: 1.65;
+}
+.section-heading>small,.red-kicker,.home-owner-inner small,.contact-band small {
+  border-inline-start: 2px solid currentColor; padding-inline-start: 12px;
+}
+.copy p,.section-heading p,.home-owner-inner p,.closing-inner p,
+.contact-band p,.hero-refined .hero-copy>p,.profile-hero-desc {
+  font-size: var(--type-body); line-height: 1.8;
+}
+.service-card p,.expertise-card p,.project-info p,.portfolio-overlay p {
+  font-size: 15px; line-height: 1.75;
+}
+.service-card h3,.expertise-card h3 { font-size: 20px; letter-spacing: -.015em; }
+.hero-feature p,.hero-feature>a,.hero-project-type,.hero-refined .hero-copy>.hero-next-step,
+.hero-refined .hero-contact,.hero-photo-note { font-size: var(--type-caption); }
+.hero-trust small { font-size: 11px; letter-spacing: .08em; }
+.hero-trust strong,.hero-trust a { font-size: 14px; }
+.btn,.contact-buttons a,.text-link,.footer-links a { font-size: 14px; }
+footer>p { font-size: 15px; }
+footer>small,.image-stamp span,.expertise-number { font-size: var(--type-caption); }
+.navbar .brand { font-family: var(--font-display); font-weight: 600; letter-spacing: .035em; }
+.navbar .brand img { width: 88px; height: 48px; object-fit: contain; border-radius: 0; }
+.navbar.is-compact .brand img { width: 80px; height: 44px; }
+.navbar[data-tone=light] .brand img { filter: brightness(.67); }
+.navbar[data-tone=light] .brand b { color: var(--brand-gold-ink); }
+.hero-refined h1>span,.hero-feature>small { color: var(--brand-gold-light); }
+.home-hero.hero-refined,.profile-hero,.soft,.expertise-section { background-color: var(--brand-ink); }
+.soft,.expertise-section {
+  background-image: linear-gradient(90deg,var(--brand-grid) 1px,transparent 1px),linear-gradient(var(--brand-grid) 1px,transparent 1px);
+  background-size: 52px 52px;
+}
+.home-owner,.profile-statement,.profile-closing { background-color: var(--brand-stone); }
+.service-card,.expertise-card,.hero-feature { border-radius: var(--radius-architectural); }
+.intro-grid>img,.story-image-wrap img,.leader-photo,.home-owner-inner img {
+  border-radius: 2px 28px 2px 2px;
+}
+html[dir=rtl] { --tracking-display: 0em; --tracking-label: 0em; }
+html[dir=rtl] .hero-trust small { letter-spacing: 0; }
+@media(max-width:1180px) {
+  .navbar .brand img { width: 80px; height: 44px; }
+  .navbar.is-compact .brand img { width: 74px; height: 40px; }
+}
+@media(max-width:760px) {
+  .hero-refined .eyebrow { font-size: 11px; letter-spacing: .07em; }
+  .hero-trust small { font-size: 10px; letter-spacing: .035em; }
+  .hero-trust strong,.hero-trust a { font-size: 12px; }
+  .hero-refined .hero-actions .btn { font-size: 12px; }
+  .hero-photo-note { font-size: 11px; }
+  .navbar .brand { font-size: 13px; }
+  .navbar .brand img { width: 72px; height: 40px; }
+  .navbar.is-compact .brand img { width: 68px; height: 38px; }
+}
+@media(max-width:360px) {
+  .navbar .brand { font-size: 11.5px; }
+  .navbar .brand img { width: 60px; height: 36px; }
+  .navbar.is-compact .brand img { width: 58px; height: 34px; }
+}

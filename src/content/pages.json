@@ -1,0 +1,3538 @@
+{
+  "home": {
+    "main": {
+      "tag": "main",
+      "attrs": {},
+      "children": [
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "hero home-hero"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "hero-copy reveal"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "eyebrow"
+                  },
+                  "children": [
+                    "CONSTRUCTION · CIVIL · DEVELOPMENT"
+                  ]
+                },
+                {
+                  "tag": "h1",
+                  "attrs": {},
+                  "children": [
+                    "Building Your Vision",
+                    {
+                      "tag": "br",
+                      "attrs": {},
+                      "children": []
+                    },
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "With Excellence."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Welcome to AL Mughal Associates. We bring experience, commitment and craftsmanship to construction and development projects."
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "hero-actions"
+                  },
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "class": "btn red",
+                        "href": "profile.html"
+                      },
+                      "children": [
+                        "View Complete Company Profile ↗"
+                      ]
+                    },
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "class": "btn outline",
+                        "href": "#projects"
+                      },
+                      "children": [
+                        "Explore Projects ↓"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "hero-contact"
+                  },
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "tel:03332139559"
+                      },
+                      "children": [
+                        "☎ 03332139559"
+                      ]
+                    },
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "mailto:mamughal70@gmail.com"
+                      },
+                      "children": [
+                        "✉ mamughal70@gmail.com"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "hero-visual reveal"
+              },
+              "children": [
+                {
+                  "tag": "img",
+                  "attrs": {
+                    "src": "images/profile-company-building.jpg",
+                    "alt": "AL Mughal Associates construction project"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "photo-caption"
+                  },
+                  "children": [
+                    {
+                      "tag": "b",
+                      "attrs": {},
+                      "children": [
+                        "AL Mughal Associates"
+                      ]
+                    },
+                    {
+                      "tag": "small",
+                      "attrs": {},
+                      "children": [
+                        "Crafting Dreams Into Concrete Reality"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "section",
+            "id": "about"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "section-heading reveal"
+              },
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "WHO WE ARE"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Welcome to ",
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "AL Mughal Associates"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Construction built on quality, integrity and client satisfaction."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "intro-grid"
+              },
+              "children": [
+                {
+                  "tag": "img",
+                  "attrs": {
+                    "class": "reveal",
+                    "src": "images/profile-ongoing-building.jpg",
+                    "alt": "Ongoing construction project"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "copy reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Turning Ideas Into Reality"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Led by owner Abid Mughal, AL Mughal Associates works across construction, civil works, infrastructure and development. We believe construction is not only about erecting structures; it is about creating spaces that inspire, endure and enrich lives."
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "With experienced professionals and trusted partners, we aim to deliver work with attention to detail, dependable project management and a strong commitment to our clients."
+                      ]
+                    },
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "class": "text-link",
+                        "href": "profile.html"
+                      },
+                      "children": [
+                        "Read our complete company profile →"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "section soft",
+            "id": "services"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "section-heading reveal"
+              },
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "WHAT WE DO"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Our Construction ",
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "Services"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Explore our main areas of work. The complete capability list is available in our company profile."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "service-grid"
+              },
+              "children": [
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "service-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "service-icon"
+                      },
+                      "children": [
+                        "▦"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Building Construction"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "High-rise, residential, commercial and industrial building work."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "service-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "service-icon"
+                      },
+                      "children": [
+                        "⌁"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Bridge & Civil Works"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Bridge, road and general civil construction work."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "service-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "service-icon"
+                      },
+                      "children": [
+                        "⚒"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Fabrication Work"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Steel fabrication, MS shades and structural work."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "service-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "service-icon"
+                      },
+                      "children": [
+                        "♧"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Landscape & Parks"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Landscape, playground, park and outdoor development."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "service-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "service-icon"
+                      },
+                      "children": [
+                        "▧"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Paver & Road Work"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Paver installation, roads and external development."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "service-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "service-icon"
+                      },
+                      "children": [
+                        "⌂"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Restoration & Development"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Building jacketing, restoration and development works."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "service-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "service-icon"
+                      },
+                      "children": [
+                        "⚡"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "MEP Work"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Mechanical, electrical and plumbing-related project work."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "service-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "service-icon"
+                      },
+                      "children": [
+                        "↕"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Specialist Installation"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Lifting equipment, fencing and weighbridge installation."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "center"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "class": "btn dark",
+                    "href": "profile.html#services"
+                  },
+                  "children": [
+                    "See All Services in Company Profile ↗"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "section",
+            "id": "projects"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "section-heading reveal"
+              },
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "SELECTED PORTFOLIO"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Our Featured ",
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "Projects"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Project photographs and work categories from the AL Mughal Associates company profile."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "project-grid home-project-grid"
+              },
+              "children": [
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "project-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/profile-naya-nazimabad.jpg",
+                        "alt": "Naya Nazimabad project"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "project-info"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "ONGOING PROJECT"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Naya Nazimabad"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "children": [
+                            "Ongoing construction project."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "project-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-mall-bahawalpur.jpg",
+                        "alt": "Mall of Bahawalpur"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "project-info"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "ONGOING PROJECT"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Mall of Bahawalpur"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "children": [
+                            "Commercial construction project."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "project-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-bath-island.jpg",
+                        "alt": "Bath Island Clifton Karachi"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "project-info"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "NEW PROJECT"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Bath Island, Clifton Karachi"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "children": [
+                            "Building project in Karachi."
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "center"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "class": "btn red",
+                    "href": "profile.html#projects"
+                  },
+                  "children": [
+                    "View All Projects & Work Photos ↗"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "home-owner"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "home-owner-inner reveal"
+              },
+              "children": [
+                {
+                  "tag": "img",
+                  "attrs": {
+                    "src": "images/ceo-abid-mughal.jpg",
+                    "alt": "Abid Mughal"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "div",
+                  "attrs": {},
+                  "children": [
+                    {
+                      "tag": "small",
+                      "attrs": {},
+                      "children": [
+                        "OWNER · AL MUGHAL ASSOCIATES"
+                      ]
+                    },
+                    {
+                      "tag": "h2",
+                      "attrs": {},
+                      "children": [
+                        "Abid Mughal"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Our work is guided by a commitment to quality, integrity and client satisfaction. We look forward to building lasting relationships through every project."
+                      ]
+                    },
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "class": "text-link",
+                        "href": "profile.html#leadership"
+                      },
+                      "children": [
+                        "Read Leadership Message →"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "contact-band",
+            "id": "contact"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "LET'S WORK TOGETHER"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Let's Build the Future Together"
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Contact AL Mughal Associates for your construction and development requirements."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "contact-buttons"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "tel:03332139559"
+                  },
+                  "children": [
+                    "☎ 03332139559"
+                  ]
+                },
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "mailto:mamughal70@gmail.com"
+                  },
+                  "children": [
+                    "✉ mamughal70@gmail.com"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "tag": "footer",
+      "attrs": {},
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "footer-brand"
+          },
+          "children": [
+            "AL MUGHAL ",
+            {
+              "tag": "b",
+              "attrs": {},
+              "children": [
+                "ASSOCIATES"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "attrs": {},
+          "children": [
+            "Crafting connections and constructing dreams."
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "footer-links"
+          },
+          "children": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "index.html"
+              },
+              "children": [
+                "Home"
+              ]
+            },
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "#about"
+              },
+              "children": [
+                "About"
+              ]
+            },
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "#services"
+              },
+              "children": [
+                "Services"
+              ]
+            },
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "#projects"
+              },
+              "children": [
+                "Projects"
+              ]
+            },
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "profile.html"
+              },
+              "children": [
+                "Company Profile"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "small",
+          "attrs": {},
+          "children": [
+            "© 2026 AL Mughal Associates | All Rights Reserved"
+          ]
+        }
+      ]
+    },
+    "navigation": {
+      "tag": "nav",
+      "attrs": {
+        "class": "nav-links",
+        "aria-label": "Main navigation"
+      },
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "index.html"
+          },
+          "children": [
+            "Home"
+          ]
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "#about"
+          },
+          "children": [
+            "About"
+          ]
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "#services"
+          },
+          "children": [
+            "Services"
+          ]
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "#projects"
+          },
+          "children": [
+            "Projects"
+          ]
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "#contact"
+          },
+          "children": [
+            "Contact"
+          ]
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "class": "nav-profile-btn",
+            "href": "profile.html"
+          },
+          "children": [
+            "Company Profile ↗"
+          ]
+        }
+      ]
+    },
+    "title": "AL Mughal Associates | Home"
+  },
+  "profile": {
+    "main": {
+      "tag": "main",
+      "attrs": {},
+      "children": [
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "profile-hero"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "profile-hero-bg"
+              },
+              "children": []
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "profile-hero-content reveal"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "eyebrow"
+                  },
+                  "children": [
+                    "OFFICIAL COMPANY PROFILE"
+                  ]
+                },
+                {
+                  "tag": "h1",
+                  "attrs": {},
+                  "children": [
+                    "AL Mughal ",
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "Associates"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "profile-tagline"
+                  },
+                  "children": [
+                    "Crafting Dreams Into Concrete Reality"
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {
+                    "class": "profile-hero-desc"
+                  },
+                  "children": [
+                    "Building with experience, integrity and a commitment to quality."
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "profile-hero-actions"
+                  },
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "class": "btn red",
+                        "href": "#company"
+                      },
+                      "children": [
+                        "Explore Our Company ",
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "↓"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "class": "btn outline",
+                        "href": "#contact"
+                      },
+                      "children": [
+                        "Contact Us"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "hero-contact"
+                  },
+                  "children": [
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "tel:03332139559"
+                      },
+                      "children": [
+                        "☎ 03332139559"
+                      ]
+                    },
+                    {
+                      "tag": "a",
+                      "attrs": {
+                        "href": "mailto:mamughal70@gmail.com"
+                      },
+                      "children": [
+                        "✉ mamughal70@gmail.com"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "profile-hero-image reveal"
+              },
+              "children": [
+                {
+                  "tag": "img",
+                  "attrs": {
+                    "src": "images/profile-company-building.jpg",
+                    "alt": "Construction project featured in the company profile"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "image-stamp"
+                  },
+                  "children": [
+                    {
+                      "tag": "b",
+                      "attrs": {},
+                      "children": [
+                        "AL MUGHAL"
+                      ]
+                    },
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "ASSOCIATES"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "hero-bottom-line"
+              },
+              "children": []
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "section profile-intro",
+            "id": "company"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "section-heading reveal"
+              },
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "ABOUT THE COMPANY"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Building Tomorrow: ",
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "Where Experience Meets Excellence"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Our company story, commitment and approach to construction."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "profile-story-grid"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "story-image-wrap reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/profile-ongoing-building.jpg",
+                        "alt": "Ongoing construction work"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "image-label"
+                      },
+                      "children": [
+                        "ONGOING PROJECT"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "copy reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "red-kicker"
+                      },
+                      "children": [
+                        "WHO WE ARE"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Welcome to AL Mughal Associates"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Welcome to Al Mughal Associates, where innovation meets craftsmanship in the realm of construction. Led by the visionary Abid Mughal, our company stands as a beacon of excellence in the industry. With a commitment to quality, integrity, and client satisfaction, we embark on every project with passion and dedication."
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "At Al Mughal Associates, we understand that construction is not merely about erecting structures; it is about creating spaces that inspire, endure, and enrich lives. Whether it is building the home of your dreams, designing a commercial space that reflects your brand identity, or executing large-scale infrastructure projects, we bring expertise, precision, and a relentless pursuit of perfection to every endeavour."
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Our journey is defined by a pursuit of excellence, fuelled by a blend of traditional values and modern innovation. With a team of seasoned professionals and a network of trusted partners, we aim to deliver projects that exceed expectations, on time and within budget."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "profile-statement"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "statement-inner reveal"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "statement-mark"
+                  },
+                  "children": [
+                    "“"
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "We don't just build structures; we create spaces that inspire, endure and enrich lives."
+                  ]
+                },
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "statement-line"
+                  },
+                  "children": []
+                },
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "AL MUGHAL ASSOCIATES"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "section soft",
+            "id": "leadership"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "section-heading reveal"
+              },
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "LEADERSHIP MESSAGE"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Leadership with ",
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "Vision & Integrity"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "lead-grid profile-lead"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "leader-photo reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/ceo-abid-mughal.jpg",
+                        "alt": "Abid Mughal, owner of AL Mughal Associates"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "leader-photo-caption"
+                      },
+                      "children": [
+                        {
+                          "tag": "b",
+                          "attrs": {},
+                          "children": [
+                            "Abid Mughal"
+                          ]
+                        },
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "Owner"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "copy reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "red-kicker"
+                      },
+                      "children": [
+                        "A MESSAGE OF CONFIDENCE"
+                      ]
+                    },
+                    {
+                      "tag": "h2",
+                      "attrs": {},
+                      "children": [
+                        "CEO – Abid Mughal"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "I am pleased to write this letter in recognition of Al Mughal Associate, a distinguished construction company led by Mr. Abid Mughal, whose dedication, expertise, and leadership have earned the firm an exceptional reputation in the industry."
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Al Mughal Associate has consistently delivered projects that reflect high standards of quality, innovation, and integrity. From residential developments to large-scale commercial projects, the company has demonstrated remarkable attention to detail, efficient project management, and a strong commitment to client satisfaction."
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Mr. Abid Mughal’s vision and hands-on leadership have been central to the company’s success. His ability to lead a skilled team, meet deadlines, and uphold high construction standards reflects his professionalism and work ethic. The company values trust, transparency and long-term client relationships."
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "We commend Mr. Abid Mughal and his entire team for their ongoing contributions to the construction sector and wish the company continued growth and success."
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "signature"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": []
+                        },
+                        {
+                          "tag": "b",
+                          "attrs": {},
+                          "children": [
+                            "Abid Mughal"
+                          ]
+                        },
+                        {
+                          "tag": "small",
+                          "attrs": {},
+                          "children": [
+                            "Owner, AL Mughal Associates"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "section expertise-section",
+            "id": "services"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "section-heading reveal"
+              },
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "OUR CAPABILITIES"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Services & ",
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "Areas of Expertise"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "A broad range of construction, civil, development and specialist works featured in our company profile."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "expertise-grid"
+              },
+              "children": [
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "01"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "▦"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "High-Rise Buildings"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Construction work for multi-storey and high-rise building projects."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "02"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "▤"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Factory Construction"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Building and development work for industrial facilities."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "03"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "⚒"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Fabrication Work"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Steel fabrication and related structural work."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "04"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "⌁"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Bridge Work"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Bridge and associated infrastructure construction work."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "05"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "▥"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Building Restoration"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Jacketing and restoration work for existing buildings."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "06"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "⌂"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Development Work"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Development projects and supporting site works."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "07"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "━"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Road & Civil Works"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Road construction and a range of civil engineering works."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "08"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "♧"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Parks & Playgrounds"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Outdoor spaces, playgrounds and park-related works."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "09"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "▧"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Paver Work"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Paving and external surface installation works."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "10"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "⌑"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Entrance Gates"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Entrance gate construction and installation work."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "11"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "♣"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Landscape Work"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Landscaping and outdoor development work."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "12"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "⚡"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "MEP Work"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Mechanical, electrical and plumbing-related project work."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "13"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "▥"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "MS Steel Shade Work"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Steel shade fabrication and installation."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "14"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "↕"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Lifting Equipment"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Car lifter and cargo lift installation work."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "15"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "▥"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Fencing Work"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Fencing fixing and related installation work."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "expertise-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "span",
+                      "attrs": {
+                        "class": "expertise-number"
+                      },
+                      "children": [
+                        "16"
+                      ]
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "expertise-icon"
+                      },
+                      "children": [
+                        "⚖"
+                      ]
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Weighbridge Installation"
+                      ]
+                    },
+                    {
+                      "tag": "p",
+                      "attrs": {},
+                      "children": [
+                        "Weighbridge installation work and associated arrangements."
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "section soft",
+            "id": "projects"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "section-heading reveal"
+              },
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "PROJECT PORTFOLIO"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Our Work ",
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "Across Projects"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Selected projects and work categories shown in the supplied AL Mughal Associates profile."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "portfolio-grid"
+              },
+              "children": [
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card portfolio-wide reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/profile-naya-nazimabad.jpg",
+                        "alt": "Ongoing project at Naya Nazimabad"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "ONGOING PROJECT"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Naya Nazimabad"
+                          ]
+                        },
+                        {
+                          "tag": "p",
+                          "attrs": {},
+                          "children": [
+                            "Ongoing construction project"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-mall-bahawalpur.jpg",
+                        "alt": "Mall of Bahawalpur project"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "ONGOING PROJECT"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Mall of Bahawalpur"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-bath-island.jpg",
+                        "alt": "Bath Island Clifton Karachi project"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "NEW PROJECT"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Bath Island, Clifton Karachi"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-perfect-foods.jpg",
+                        "alt": "Perfect Foods head office building"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "BUILDING PROJECT"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Perfect Foods Head Office"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-highrise.jpg",
+                        "alt": "High-rise building project"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "CONSTRUCTION"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "High-Rise Buildings"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-factory.jpg",
+                        "alt": "Factory construction project"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "INDUSTRIAL WORK"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Factory Construction"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-fabrication.jpg",
+                        "alt": "Fabrication and bridge work"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "SPECIALIST WORK"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Fabrication & Bridge Work"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-road.jpg",
+                        "alt": "Road work"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "CIVIL WORK"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Road Work"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-civil.jpg",
+                        "alt": "Civil construction work"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "CONSTRUCTION"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Civil Work"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-playground.jpg",
+                        "alt": "Playground and park work"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "DEVELOPMENT"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Playground & Park Work"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-pavers.jpg",
+                        "alt": "Paver installation work"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "EXTERNAL WORK"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Paver Work"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "portfolio-card reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/project-landscape.jpg",
+                        "alt": "Landscape work"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "div",
+                      "attrs": {
+                        "class": "portfolio-overlay"
+                      },
+                      "children": [
+                        {
+                          "tag": "span",
+                          "attrs": {},
+                          "children": [
+                            "DEVELOPMENT"
+                          ]
+                        },
+                        {
+                          "tag": "h3",
+                          "attrs": {},
+                          "children": [
+                            "Landscape Work"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "section",
+            "id": "clients"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "section-heading reveal"
+              },
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "OUR RELATIONSHIPS"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Clients & ",
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "Project Connections"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Client names and project references represented in the supplied company profile."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "client-feature-grid"
+              },
+              "children": [
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "client-feature reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/client-naya-gate.jpg",
+                        "alt": "Naya Nazimabad project reference"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Naya Nazimabad"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "client-feature reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/client-imtiaz.jpg",
+                        "alt": "Imtiaz Super Market logo"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Imtiaz Super Market"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "client-feature reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/client-mehran.jpg",
+                        "alt": "Mehran Arabia company building"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Mehran Arabia"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "client-feature reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/client-monument.jpg",
+                        "alt": "Monument project reference"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Project Reference"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "client-feature reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/client-agp.jpg",
+                        "alt": "AGP building"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "AGP"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "client-feature reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/client-adamjee.jpg",
+                        "alt": "Adamjee House"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Adamjee House"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "client-feature reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/client-perfect-foods-logo.jpg",
+                        "alt": "Perfect Foods logo"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Perfect Foods"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "article",
+                  "attrs": {
+                    "class": "client-feature reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/client-mehran-logo.jpg",
+                        "alt": "Mehran logo"
+                      },
+                      "children": []
+                    },
+                    {
+                      "tag": "h3",
+                      "attrs": {},
+                      "children": [
+                        "Mehran"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "section soft",
+            "id": "partners"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "section-heading reveal"
+              },
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "WORKING RELATIONSHIPS"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Associate ",
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "Partners"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Partner identities displayed in the company profile."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "logo-grid"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "logo-tile reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/partner-karizma.jpg",
+                        "alt": "Karizma Construction"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "logo-tile reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/partner-topone.jpg",
+                        "alt": "Topone Builders"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "logo-tile reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/partner-unik.jpg",
+                        "alt": "Unike Galaksi"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "logo-tile reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/partner-unity.jpg",
+                        "alt": "Unity Engineers"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "logo-tile reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/partner-raf.jpg",
+                        "alt": "R Associates"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "section",
+            "id": "architects"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "section-heading reveal"
+              },
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "PROFESSIONAL NETWORK"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Architects & ",
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "Engineers"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Architectural and engineering firms shown in the company profile."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "logo-grid"
+              },
+              "children": [
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "logo-tile reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/architect-asa.jpg",
+                        "alt": "ASA"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "logo-tile reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/architect-mb.jpg",
+                        "alt": "Mushtaq and Bilal Consulting Engineers"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "logo-tile reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/architect-ant.jpg",
+                        "alt": "Ant and Associates"
+                      },
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "attrs": {
+                    "class": "logo-tile reveal"
+                  },
+                  "children": [
+                    {
+                      "tag": "img",
+                      "attrs": {
+                        "src": "images/architect-shuja.jpg",
+                        "alt": "Shuja Rahim Associates"
+                      },
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "profile-closing"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "closing-inner reveal"
+              },
+              "children": [
+                {
+                  "tag": "span",
+                  "attrs": {
+                    "class": "eyebrow"
+                  },
+                  "children": [
+                    "OUR COMMITMENT"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Building with care.",
+                    {
+                      "tag": "br",
+                      "attrs": {},
+                      "children": []
+                    },
+                    {
+                      "tag": "span",
+                      "attrs": {},
+                      "children": [
+                        "Delivering with integrity."
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Thank you for taking the time to learn about AL Mughal Associates. We look forward to building the future together."
+                  ]
+                },
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "class": "btn red",
+                    "href": "#contact"
+                  },
+                  "children": [
+                    "Start a Conversation ↗"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "attrs": {
+            "class": "contact-band",
+            "id": "contact"
+          },
+          "children": [
+            {
+              "tag": "div",
+              "attrs": {},
+              "children": [
+                {
+                  "tag": "small",
+                  "attrs": {},
+                  "children": [
+                    "LET'S WORK TOGETHER"
+                  ]
+                },
+                {
+                  "tag": "h2",
+                  "attrs": {},
+                  "children": [
+                    "Let's Build the Future Together"
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "attrs": {},
+                  "children": [
+                    "Contact AL Mughal Associates for your construction and development requirements."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "div",
+              "attrs": {
+                "class": "contact-buttons"
+              },
+              "children": [
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "tel:03332139559"
+                  },
+                  "children": [
+                    "☎ 03332139559"
+                  ]
+                },
+                {
+                  "tag": "a",
+                  "attrs": {
+                    "href": "mailto:mamughal70@gmail.com"
+                  },
+                  "children": [
+                    "✉ mamughal70@gmail.com"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "tag": "footer",
+      "attrs": {},
+      "children": [
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "footer-brand"
+          },
+          "children": [
+            "AL MUGHAL ",
+            {
+              "tag": "b",
+              "attrs": {},
+              "children": [
+                "ASSOCIATES"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "attrs": {},
+          "children": [
+            "Crafting connections and constructing dreams."
+          ]
+        },
+        {
+          "tag": "div",
+          "attrs": {
+            "class": "footer-links"
+          },
+          "children": [
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "index.html"
+              },
+              "children": [
+                "Home"
+              ]
+            },
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "#company"
+              },
+              "children": [
+                "Company"
+              ]
+            },
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "#projects"
+              },
+              "children": [
+                "Projects"
+              ]
+            },
+            {
+              "tag": "a",
+              "attrs": {
+                "href": "#contact"
+              },
+              "children": [
+                "Contact"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "small",
+          "attrs": {},
+          "children": [
+            "© 2026 AL Mughal Associates | All Rights Reserved"
+          ]
+        }
+      ]
+    },
+    "navigation": {
+      "tag": "nav",
+      "attrs": {
+        "class": "nav-links",
+        "aria-label": "Main navigation"
+      },
+      "children": [
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "index.html"
+          },
+          "children": [
+            "Home"
+          ]
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "#company"
+          },
+          "children": [
+            "Company"
+          ]
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "#leadership"
+          },
+          "children": [
+            "Leadership"
+          ]
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "#services"
+          },
+          "children": [
+            "Expertise"
+          ]
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "#projects"
+          },
+          "children": [
+            "Projects"
+          ]
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "#clients"
+          },
+          "children": [
+            "Clients"
+          ]
+        },
+        {
+          "tag": "a",
+          "attrs": {
+            "href": "#contact"
+          },
+          "children": [
+            "Contact"
+          ]
+        }
+      ]
+    },
+    "title": "Company Profile | AL Mughal Associates"
+  }
+}
