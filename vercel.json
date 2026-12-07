@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/profile", "destination": "/company", "permanent": true },
+    { "source": "/profile.html", "destination": "/company", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ]
+}

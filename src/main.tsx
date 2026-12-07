@@ -35,8 +35,24 @@ const clientProjectLogos: Record<string, string> = {
   'images/client-agp.jpg': '/images/client-agp-logo.png',
   'images/client-adamjee.jpg': '/images/client-adamjee-house-logo.png',
 };
-const isProfile = /^\/profile(?:\.html)?\/?$/.test(window.location.pathname);
+const routePath = window.location.pathname.replace(/\/$/, '') || '/';
+const isProfile = routePath === '/profile' || routePath === '/company' || routePath === '/services' || routePath === '/projects' || routePath === '/contact';
+const routeTargets: Record<string, string> = { '/services': 'services', '/projects': 'projects', '/contact': 'contact' };
 const page = isProfile ? pages.profile : pages.home;
+function publicHref(href: string, profileContext = isProfile) {
+  if (href === 'index.html' || href === '/index.html') return '/';
+  const legacy = href.match(/^(?:\/?profile\.html)(?:#([\w-]+))?$/);
+  if (legacy) {
+    const target = legacy[1];
+    return target === 'services' ? '/services' : target === 'projects' ? '/projects'
+      : target === 'contact' ? '/contact' : target ? `/company#${target}` : '/company';
+  }
+  if (profileContext && href.startsWith('#')) {
+    const target = href.slice(1);
+    if (target === 'services' || target === 'projects' || target === 'contact') return `/${target}`;
+  }
+  return href;
+}
 if ('serviceWorker' in navigator && window.isSecureContext) {
   const registerWorker = () => navigator.serviceWorker.register('/sw.js').catch(() => undefined);
   const idleWindow = window as Window & { requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number };
@@ -95,7 +111,7 @@ function Content({ node, language, navigation = false, serviceIcon }: { node: Co
   if (node.tag === 'a') {
     const href = String(props.href || '');
     // Root-relative legacy links also work from the /profile/ route alias.
-    if (href.startsWith('profile.html') || href.startsWith('index.html')) props.href = `/${href}`;
+    props.href = publicHref(href);
     if (/^(tel:|mailto:)/.test(href)) props.dir = 'ltr';
   }
   if (node.tag === 'main') props.id = 'main-content';
@@ -216,7 +232,7 @@ function Header({ language, setLanguage }: { language: Language; setLanguage: (l
   const label = translate(open ? 'Close menu' : 'Open menu', language);
   return <header ref={ref} {...liquidProps({ role: 'bar', material: 'clear', webgl: false }, { className: `navbar glass liquid-surface ${compact ? 'is-compact' : ''} ${open ? 'menu-open' : ''}` })}>
     <GlassLayer />
-    <a className="brand" href="/index.html"><img src="/images/company-mark-navbar.png" width="108" height="54" alt={translate('AL Mughal Associates logo', language)} />
+    <a className="brand" href="/"><img src="/images/company-mark-navbar.png" width="108" height="54" alt={translate('AL Mughal Associates logo', language)} />
       <span>AL MUGHAL <b>ASSOCIATES</b></span></a>
     <button ref={buttonRef} className="menu-toggle" aria-label={label} aria-controls="navigation-panel" aria-expanded={open} onClick={() => setOpen(!open)}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -230,8 +246,9 @@ function Header({ language, setLanguage }: { language: Language; setLanguage: (l
       <nav className="nav-links" aria-label={translate('Main navigation', language)}>
         {links.map(node => {
           const original = node.attrs.href || '#';
-          const href = original.startsWith('index.html') || original.startsWith('profile.html') ? `/${original}` : original;
-          const section = original.startsWith('#') ? original.slice(1) : original.startsWith('index.html') ? 'home' : 'profile';
+          const profileRoutes: Record<string, string> = { '#company': '/company', '#leadership': '/company#leadership', '#services': '/services', '#projects': '/projects', '#clients': '/company#clients', '#contact': '/contact' };
+          const href = isProfile ? (profileRoutes[original] || publicHref(original)) : publicHref(original, false);
+          const section = original.startsWith('#') ? original.slice(1) : original.startsWith('index.html') ? 'home' : 'company';
           const active = section === activeSection;
           return <a key={original} href={href} className={active ? 'is-active' : undefined}
             aria-current={active ? (section === 'home' ? 'page' : 'location') : undefined}>
@@ -240,7 +257,7 @@ function Header({ language, setLanguage }: { language: Language; setLanguage: (l
         })}
       </nav>
       <div className="nav-actions">
-        <a className="quote-cta" href="#contact">{translate('Request a Quote', language)}</a>
+        <a className="quote-cta" href={isProfile ? '/contact' : '#contact'}>{translate('Request a Quote', language)}</a>
         <LiquidSelect label={translate('Choose language', language)} value={language} onChange={setLanguage} compact />
       </div>
     </div>
@@ -264,8 +281,9 @@ function App() {
   }, []);
   useEffect(() => {
     // React creates anchors after the initial document navigation.
-    if (!window.location.hash) return;
-    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (!window.location.hash && !routeTargets[routePath]) return;
+    const hashTarget = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
+    const target = document.getElementById(hashTarget || routeTargets[routePath] || '');
     if (!target) return;
     let frame = 0;
     let correctionFrame = 0;

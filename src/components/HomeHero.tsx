@@ -99,9 +99,9 @@ export function HomeHero({ language }: { language: 'en' | 'ur' | 'tr' }) {
         <h2>{text.project}</h2>
         <span className="hero-project-type">{text.category}</span>
         <p>{text.detail}</p>
-        <a href="/profile.html#projects">{text.view}<span aria-hidden="true">↗</span></a>
+        <a href="/projects">{text.view}<span aria-hidden="true">↗</span></a>
       </aside>
     </div>
-    <div className="hero-photo-note"><span>{text.caption}</span><a href="/profile.html">{text.profile} ↗</a></div>
+    <div className="hero-photo-note"><span>{text.caption}</span><a href="/company">{text.profile} ↗</a></div>
   </section>;
 }

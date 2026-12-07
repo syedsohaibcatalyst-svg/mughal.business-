@@ -1,2 +1,4 @@
-/profile /profile.html 200
-/profile/ /profile.html 200
+/profile /company 301!
+/profile/ /company 301!
+/profile.html /company 301!
+/index.html / 301!

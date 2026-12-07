@@ -4,5 +4,5 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  build: { rollupOptions: { input: { home: 'index.html', profile: 'profile.html' } } },
+  build: { rollupOptions: { input: { index: 'index.html', profile: 'profile.html' } } },
 });

@@ -1,4 +1,4 @@
-const CACHE = 'al-mughal-shell-v1';
+const CACHE = 'al-mughal-shell-v2';
 const SHELL = ['/index.html', '/profile.html'];
 
 self.addEventListener('install', event => {
@@ -28,6 +28,8 @@ self.addEventListener('fetch', event => {
       return response;
     }).catch(() => cached);
     event.waitUntil(update.then(() => undefined));
-    return cached || update;
+    // Prefer the current HTML on every online navigation so route aliases and
+    // deployments update immediately; keep the cached document as the offline fallback.
+    return request.mode === 'navigate' ? update : cached || update;
   })());
 });
