@@ -1,4 +1,5 @@
-import { StrictMode, createElement, useEffect, useRef, useState } from 'react';
+import { StrictMode, createElement, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { ImmersiveProjects } from './components/ImmersiveProjects';
 import type { ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowUpDown, Blocks, Building2, Factory, Fence, Hammer, House, Route, Scale, Trees, Wrench, Zap } from 'lucide-react';
@@ -15,10 +16,13 @@ import './components/liquid/liquid.css';
 import './navbar.css';
 import './brand.css';
 import './experience.css';
-import { ContactLink } from './components/ContactLink';
+import './immersive.css';
+import './mobile.css';
+import { ContactLink, HeroContactDock, WhatsAppChoices, whatsappContacts } from './components/ContactLink';
 import { useVisualMotion } from './components/useVisualMotion';
+import { useHeroCamera } from './components/useHeroCamera';
 import { ClientCarousel } from './components/ClientCarousel';
-import { ProjectOpportunities, WhatsAppDock } from './components/ProjectOpportunities';
+import { WhatsAppDock } from './components/ProjectOpportunities';
 
 type ContentNode = string | { tag: string; attrs: Record<string, string | null>; children: ContentNode[] };
 type Page = { main: ContentNode; footer: ContentNode; navigation: ContentNode; title: string };
@@ -36,9 +40,21 @@ const clientProjectLogos: Record<string, string> = {
   'images/client-adamjee.jpg': '/images/client-adamjee-house-logo.png',
 };
 const routePath = window.location.pathname.replace(/\/$/, '') || '/';
-const isProfile = routePath === '/profile' || routePath === '/company' || routePath === '/services' || routePath === '/projects' || routePath === '/contact';
+const isProfile = routePath === '/profile' || routePath === '/profile.html' || routePath === '/company' || routePath === '/services' || routePath === '/projects' || routePath === '/contact';
 const routeTargets: Record<string, string> = { '/services': 'services', '/projects': 'projects', '/contact': 'contact' };
 const page = isProfile ? pages.profile : pages.home;
+const projectsOnly = routePath === '/projects';
+const main = projectsOnly && typeof page.main !== 'string'
+  ? { ...page.main, children: page.main.children.filter(node => typeof node !== 'string' && node.attrs.id === 'projects') }
+  : page.main;
+const mobileServices = matchMedia('(max-width: 760px)');
+function subscribeToMobileServices(onChange: () => void) {
+  mobileServices.addEventListener('change', onChange);
+  return () => mobileServices.removeEventListener('change', onChange);
+}
+function ServiceLayout({ desktop, mobile }: { desktop: ReactNode; mobile: ReactNode }) {
+  return useSyncExternalStore(subscribeToMobileServices, () => mobileServices.matches) ? mobile : desktop;
+}
 function publicHref(href: string, profileContext = isProfile) {
   if (href === 'index.html' || href === '/index.html') return '/';
   const legacy = href.match(/^(?:\/?profile\.html)(?:#([\w-]+))?$/);
@@ -84,6 +100,15 @@ function serviceIconFor(node: ContentNode): LucideIcon {
   return Building2;
 }
 
+const servicePhotography = [
+  [/high.rise|building construction/i, new URL('./gallery-preview/media/profile-naya-nazimabad.webp', import.meta.url).href],
+  [/factory/i, new URL('./gallery-preview/media/project-factory.webp', import.meta.url).href],
+  [/fabrication|steel/i, new URL('./gallery-preview/media/project-fabrication.webp', import.meta.url).href],
+  [/landscap|park|playground/i, new URL('./gallery-preview/media/project-landscape.webp', import.meta.url).href],
+  [/paver|paving/i, new URL('./gallery-preview/media/project-pavers.webp', import.meta.url).href],
+  [/bridge|road|civil/i, new URL('./gallery-preview/media/project-civil.webp', import.meta.url).href],
+] as const;
+
 // Render preserved semantic content as React elements, not injected HTML.
 function Content({ node, language, navigation = false, serviceIcon }: { node: ContentNode; language: Language; navigation?: boolean; serviceIcon?: LucideIcon }): ReactNode {
   if (typeof node === 'string') return translate(node, language);
@@ -111,7 +136,7 @@ function Content({ node, language, navigation = false, serviceIcon }: { node: Co
   if (node.tag === 'a') {
     const href = String(props.href || '');
     // Root-relative legacy links also work from the /profile/ route alias.
-    props.href = publicHref(href);
+    props.href = !isProfile && href === 'profile.html#services' ? '/company#services' : publicHref(href);
     if (/^(tel:|mailto:)/.test(href)) props.dir = 'ltr';
   }
   if (node.tag === 'main') props.id = 'main-content';
@@ -127,7 +152,58 @@ function Content({ node, language, navigation = false, serviceIcon }: { node: Co
     return createElement(ContactLink, props, label ?? node.children.map((child, index) => <Content key={index} node={child} language={language} />));
   }
   const children = node.children.map((child, index) => <Content key={index} node={child} language={language} navigation={navigation || node.tag === 'nav'} serviceIcon={cardIcon} />);
-  if (classes.includes('client-feature-grid')) return <ClientCarousel language={language}>{children}</ClientCarousel>;
+  if (classes.includes('hero-contact')) return <HeroContactDock language={language}>{children}</HeroContactDock>;
+  if (classes.includes('copy')) {
+    const paragraphs = node.children.map((child, index) => typeof child !== 'string' && child.tag === 'p' ? index : -1).filter(index => index >= 0);
+    if (paragraphs.length > 2) {
+      const start = paragraphs[1];
+      const end = paragraphs[paragraphs.length - 1] + 1;
+      return <div {...props}>
+        {children.slice(0, start)}
+        <div className="desktop-copy">{children.slice(start, end)}</div>
+        <details className="mobile-only mobile-copy">
+          <summary>
+            <span className="read-more">{{ en: 'Read more', ur: 'مزید پڑھیں', tr: 'Devamını oku' }[language]}</span>
+            <span className="read-less">{{ en: 'Read less', ur: 'کم دکھائیں', tr: 'Daha az göster' }[language]}</span>
+          </summary>
+          {children.slice(start, end)}
+        </details>
+        {children.slice(end)}
+      </div>;
+    }
+  }
+  if (classes.includes('contact-buttons')) {
+    return <div {...props}>
+      {children[0]}
+      <ContactLink href={`tel:${whatsappContacts[1].number}`}>{whatsappContacts[1].number}</ContactLink>
+      {children.slice(1)}
+      <WhatsAppChoices language={language} />
+    </div>;
+  }
+  if (classes.includes('footer-brand')) {
+    return <div {...props}>
+      <img src="/images/company-mark-navbar.png" alt="" width="108" height="54" loading="lazy" />
+      <span>{children}</span>
+    </div>;
+  }
+  if (classes.includes('client-feature-grid')) {
+    const logos: ReactNode[] = [], references: ReactNode[] = [];
+    node.children.forEach((card, index) => {
+      if (typeof card === 'string') return;
+      const photo = card.children.find(child => typeof child !== 'string' && child.tag === 'img');
+      const src = typeof photo === 'object' ? photo.attrs.src || '' : '';
+      const logo = clientProjectLogos[src] || clientLogoSources[src] || (src.includes('mehran-logo') ? '/' + src : '');
+      if (logo) logos.push(<div className="mobile-logo" key={src}><img src={logo} alt={translate(contentText(card.children.at(-1) || ''), language)} loading="lazy" /></div>);
+      if (!logo || clientProjectLogos[src]) references.push(children[index]);
+    });
+    return <>
+      <div className="desktop-client-carousel"><ClientCarousel language={language}>{children}</ClientCarousel></div>
+      <div className="mobile-only mobile-client-lists">
+        <div className="mobile-logo-strip" tabIndex={0} role="region" aria-label={translate('Clients', language)}>{logos}</div>
+        <div className="mobile-reference-strip" tabIndex={0} role="region" aria-label={translate('Projects', language)}>{references}</div>
+      </div>
+    </>;
+  }
   if (classes.includes('client-feature')) {
     const photo = node.children.find((child): child is Exclude<ContentNode, string> => typeof child !== 'string' && child.tag === 'img');
     const logo = photo ? clientProjectLogos[String(photo.attrs.src || '')] : undefined;
@@ -145,25 +221,35 @@ function Content({ node, language, navigation = false, serviceIcon }: { node: Co
     return createElement(LiquidCard, { ...props, as: 'article' }, ...children);
   }
   if (classes.includes('service-card') || classes.includes('expertise-card')) {
+    const MobileIcon = cardIcon || Building2;
+    const title = node.children.find(child => typeof child !== 'string' && child.tag === 'h3');
+    const photo = title && servicePhotography.find(([pattern]) => pattern.test(contentText(title)))?.[1];
+    const description = node.children.find(child => typeof child !== 'string' && child.tag === 'p');
     return <SpotlightCard className={`${props.className} glass`}>
-      <article>{children}</article>
+      {photo && <img className="service-photo" src={photo} alt="" loading="lazy" decoding="async" />}
+      <ServiceLayout desktop={<article>{children}</article>} mobile={title && description ? <details className="mobile-service">
+        <summary><span><MobileIcon size={20} aria-hidden="true" />{translate(contentText(title), language)}</span></summary>
+        <Content node={description} language={language} />
+      </details> : <article>{children}</article>} />
     </SpotlightCard>;
   }
   if (classes.includes('project-grid') || classes.includes('portfolio-grid')) {
-    return <BentoGrid className={String(props.className)}>{children}<ProjectOpportunities language={language} /></BentoGrid>;
+    return <ImmersiveProjects language={language} showGallery={projectsOnly}>
+      {!projectsOnly && <BentoGrid className={String(props.className)} tabIndex={0} role="region" aria-label={translate('Projects', language)}>{children}</BentoGrid>}
+    </ImmersiveProjects>;
   }
   if (classes.includes('contact-band')) {
     return <section id={String(props.id)} className="contact-section">
       <GlassCard className="contact-band" gradient>{children}</GlassCard>
     </section>;
   }
-  return createElement(node.tag, props, ...(node.tag === 'img' || node.tag === 'br' ? [] : children));
+  return createElement(projectsOnly && node.tag === 'h2' ? 'h1' : node.tag, props, ...(node.tag === 'img' || node.tag === 'br' ? [] : children));
 }
 
 function Header({ language, setLanguage }: { language: Language; setLanguage: (language: Language) => void }) {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(window.scrollY > 40);
-  const [activeSection, setActiveSection] = useState(isProfile ? 'company' : 'home');
+  const [activeSection, setActiveSection] = useState(projectsOnly ? 'projects' : isProfile ? 'company' : 'home');
   const ref = useRef<HTMLElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const links = (typeof page.navigation === 'string' ? [] : page.navigation.children)
@@ -178,7 +264,9 @@ function Header({ language, setLanguage }: { language: Language; setLanguage: (l
         if (!header) return;
         const rect = header.getBoundingClientRect();
         const section = document.elementsFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
-          .filter(element => !header.contains(element)).map(element => element.closest('.logo-tile,.client-feature,main section')).find(Boolean);
+          .filter(element => !header.contains(element))
+          .map(element => element.closest('.immersive-portfolio,.international-stage,.logo-tile,.client-feature,main section,footer'))
+          .find(Boolean);
         let surface: Element | null = section || document.body;
         let color = '';
         while (surface) {
@@ -189,14 +277,14 @@ function Header({ language, setLanguage }: { language: Language; setLanguage: (l
         const rgb = color.match(/[\d.]+/g)?.map(Number) || [244, 242, 237];
         header.dataset.tone = (rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722) > 150 ? 'light' : 'dark';
         // Follow the section beneath the floating header without changing the URL.
-        let current = isProfile ? 'company' : 'home';
+        let current = projectsOnly ? 'projects' : isProfile ? 'company' : 'home';
         for (const anchor of header.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]')) {
           const id = anchor.getAttribute('href')!.slice(1);
           const target = document.getElementById(id);
           if (target && target.getBoundingClientRect().top <= rect.bottom + 32) current = id;
         }
         // The final contact section can be too short to reach the header line.
-        if (window.scrollY > 0 && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2) current = 'contact';
+        if (!projectsOnly && window.scrollY > 0 && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 2) current = 'contact';
         setActiveSection(current);
       });
     };
@@ -258,7 +346,10 @@ function Header({ language, setLanguage }: { language: Language; setLanguage: (l
       </nav>
       <div className="nav-actions">
         <a className="quote-cta" href={isProfile ? '/contact' : '#contact'}>{translate('Request a Quote', language)}</a>
-        <LiquidSelect label={translate('Choose language', language)} value={language} onChange={setLanguage} compact />
+        <div className="desktop-language"><LiquidSelect label={translate('Choose language', language)} value={language} onChange={setLanguage} compact /></div>
+        <div className="mobile-only mobile-languages" role="group" aria-label={translate('Choose language', language)}>
+          {(['en', 'ur', 'tr'] as const).map((option, index) => <button type="button" key={option} lang={option} aria-pressed={language === option} onClick={() => setLanguage(option)}>{['English', 'اردو', 'Türkçe'][index]}</button>)}
+        </div>
       </div>
     </div>
   </header>;
@@ -271,7 +362,7 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === 'ur' ? 'rtl' : 'ltr';
-    document.title = language === 'en' ? page.title : language === 'ur'
+    document.title = projectsOnly ? `${translate('Projects', language)} | AL Mughal Associates` : language === 'en' ? page.title : language === 'ur'
       ? `${isProfile ? 'کمپنی پروفائل' : 'ہوم'} | ال مغل ایسوسی ایٹس`
       : `${isProfile ? 'Şirket Profili' : 'Ana Sayfa'} | AL Mughal Associates`;
     try { localStorage.setItem('al-mughal-language', language); } catch { /* Optional browser storage. */ }
@@ -281,7 +372,7 @@ function App() {
   }, []);
   useEffect(() => {
     // React creates anchors after the initial document navigation.
-    if (!window.location.hash && !routeTargets[routePath]) return;
+    if (!window.location.hash && (projectsOnly || !routeTargets[routePath])) return;
     const hashTarget = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : '';
     const target = document.getElementById(hashTarget || routeTargets[routePath] || '');
     if (!target) return;
@@ -337,10 +428,11 @@ function App() {
     };
   }, []);
   useVisualMotion(language);
+  useHeroCamera();
   return <>
     <a href="#main-content" className="skip-link">{translate('Skip to content', language)}</a>
     <Header language={language} setLanguage={setLanguage} />
-    <Content node={page.main} language={language} />
+    <Content node={main} language={language} />
     <Content node={page.footer} language={language} />
     <WhatsAppDock language={language} />
   </>;

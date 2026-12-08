@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, FileText, MessageCircle, X } from 'lucide-react';
+import { whatsappContacts as wa } from './ContactLink';
 
 type Language = 'en' | 'ur' | 'tr';
 type Project = 'turkey' | 'islamabad';
@@ -10,10 +11,6 @@ const media = [
   { src: '/projects/turkey/turkey-showroom.jpg', alt: { en: 'Unike Galaksi property showcase in Istanbul', ur: 'استنبول میں یونیکے گلیکسی پراپرٹی شوکیس', tr: 'İstanbul’da Unike Galaksi proje tanıtım alanı' } },
 ];
 const videos = [1, 2, 3].map((n) => `/projects/turkey/turkey-project-0${n}.mp4`);
-const wa = [
-  { number: '03332139559', href: 'https://wa.me/923332139559' },
-  { number: '03228272122', href: 'https://wa.me/923228272122' },
-];
 
 const copy = {
   en: { turkey: 'Turkey Projects', country: 'ISTANBUL · PARTNER BROCHURE', summary: 'Partner brochure for Unike Galaksi Towers in Istanbul.', islamabad: 'Islamabad Project', coming: 'COMING SOON', soon: 'Project information will be shared when confirmed.', detail: 'Istanbul Residential', partner: 'Partner brochure · Unike Galaksi Towers', verify: 'Prices, availability, timelines and eligibility in the supplied brochure require direct confirmation.', brochure: 'View supplied brochure', videos: 'Project videos', gallery: 'Project gallery', whatsapp: 'Ask on WhatsApp', close: 'Close project details', prev: 'Previous image', next: 'Next image', image: 'Project image', home: 'Return to project card' },
@@ -41,7 +38,10 @@ export function ProjectOpportunities({ language }: { language: Language }) {
       <div className="project-info"><span>{t.country}</span><h3>{t.turkey}</h3><p>{t.summary}</p></div>
     </button>
     <button type="button" className="project-card opportunity-card islamabad-opportunity" onClick={() => open('islamabad')} aria-haspopup="dialog">
-      <span className="islamabad-mark" aria-hidden="true">A</span>
+      <svg className="islamabad-elevation" viewBox="0 0 360 190" fill="none" aria-hidden="true">
+        <path className="elevation-outline" pathLength="1" d="M12 164h333M30 175h315M81 164V98l103-48 104 48v66M81 98l103 32 104-32M184 50v114M119 164v-54l65-30 65 30v54M61 164v-42l20-9m207 0 20 9v42M92 104v60m196-20h20M109 130l75 24 94-29M200 85v79m20-68v68m22-58v58" />
+        <path className="elevation-guides" d="M184 21v161M47 50h271M47 98h271M47 164V50m271 114V50M43 54l8-8m263 8 8-8M43 168l8-8m263 8 8-8" />
+      </svg>
       <div className="project-info"><span>{t.coming}</span><h3>{t.islamabad}</h3><p>{t.soon}</p></div>
     </button>
     <dialog ref={dialog} className="project-detail-dialog" aria-labelledby="project-detail-title" onClose={() => setActive(null)} onClick={(event) => { if (event.target === dialog.current) setActive(null); }}>
