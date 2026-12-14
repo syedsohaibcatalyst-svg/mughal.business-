@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDownRight, ArrowLeft, ArrowRight, Expand, X } from 'lucide-react';
 import { gsap } from 'gsap';
@@ -17,6 +17,11 @@ const interfaceText = {
 };
 const number = value => String(value).padStart(2, '0');
 const titles = { en: 'Our Work Across Projects', ur: 'مختلف منصوبوں میں ہمارا کام', tr: 'Projelerimiz' };
+const browsingInstructions = {
+  en: ['Use the left and right arrow keys, or the Previous and Next project buttons, to browse. Use Focus photo to enlarge the active image.', 'On a touch screen, swipe across the project photos.'],
+  ur: ['منصوبے دیکھنے کے لیے دائیں اور بائیں تیر کی کنجیاں یا پچھلے اور اگلے منصوبے کے بٹن استعمال کریں۔ منتخب تصویر بڑی کرنے کے لیے تصویر بڑی کریں کا بٹن دبائیں۔', 'ٹچ اسکرین پر منصوبوں کی تصاویر پر سوائپ کریں۔'],
+  tr: ['Gezinmek için sol ve sağ ok tuşlarını veya Önceki ve Sonraki proje düğmelerini kullanın. Seçili görseli büyütmek için Fotoğrafı büyüt düğmesini kullanın.', 'Dokunmatik ekranda proje fotoğraflarını yana kaydırın.'],
+};
 const initialLanguage = () => {
   try {
     const value = localStorage.getItem('al-mughal-language');
@@ -27,6 +32,7 @@ const initialLanguage = () => {
 };
 
 export function Gallery({ embedded = false, siteLanguage } = {}) {
+  const instructionsId = useId();
   const mount = useRef(null);
   const cursor = useRef(null);
   const engine = useRef(null);
@@ -35,11 +41,17 @@ export function Gallery({ embedded = false, siteLanguage } = {}) {
   const details = useRef(null);
   const closeButton = useRef(null);
   const focusButton = useRef(null);
+  const photoDialog = useRef(null);
   const revealPlayed = useRef(false);
   const [previewLanguage, setLanguage] = useState(initialLanguage);
   const language = siteLanguage || previewLanguage;
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => {
+    const slug = embedded && new URLSearchParams(location.search).get('slide');
+    return Math.max(0, PROJECTS.findIndex(project => project.slug === slug));
+  });
+  const activeRef = useRef(active);
   const [focused, setFocused] = useState(false);
+  const [photoOpen, setPhotoOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [entryDone, setEntryDone] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -48,7 +60,21 @@ export function Gallery({ embedded = false, siteLanguage } = {}) {
   const photo = PROJECTS[active];
   const dictionary = language === 'ur' ? urdu : language === 'tr' ? turkish : {};
   const t = text => dictionary[text] || text;
+  const photoTitle = photo.localized?.title[language] || t(photo.brand);
+  const description = photo.localized?.description[language] || t(photo.desc);
   const [prev, next, focus, close, hint, touchHint] = interfaceText[language];
+
+  function select(index) {
+    if (activeRef.current === index) return;
+    activeRef.current = index;
+    setActive(index);
+    if (embedded) {
+      const url = new URL(location.href);
+      url.searchParams.set('slide', PROJECTS[index].slug);
+      url.hash = 'pakistan-projects';
+      history.replaceState(history.state, '', url);
+    }
+  }
 
   useEffect(() => {
     if (embedded) return;
@@ -79,8 +105,9 @@ export function Gallery({ embedded = false, siteLanguage } = {}) {
       if (cancelled) return;
       engine.current = createCarousel(container, {
         embedded,
+        initialIndex: activeRef.current,
         cursorElement: cursor.current,
-        onActiveChange: setActive,
+        onActiveChange: select,
         onFocusChange: setFocused,
         onEntryDone: setEntryDone,
         onFirstFrame: () => setReady(true),
@@ -119,8 +146,17 @@ export function Gallery({ embedded = false, siteLanguage } = {}) {
   }, [focused]);
 
   function step(direction) {
-    if (staticGallery) setActive(index => (index + direction + PROJECTS.length) % PROJECTS.length);
-    else engine.current?.step(direction);
+    if (focused || photoDialog.current?.open) return;
+    if (engine.current && !staticGallery) engine.current.step(direction, !ready);
+    else select((activeRef.current + direction + PROJECTS.length) % PROJECTS.length);
+  }
+
+  function openPhoto() {
+    if (!staticGallery && ready && entryDone) engine.current?.openFocus();
+    else {
+      setPhotoOpen(true);
+      photoDialog.current?.showModal();
+    }
   }
 
   function closePhoto() {
@@ -129,7 +165,7 @@ export function Gallery({ embedded = false, siteLanguage } = {}) {
   }
 
   function handleKey(event) {
-    if (event.target.closest('select')) return;
+    if (event.target.closest('select, dialog')) return;
     if (event.key === 'Escape' && focused) closePhoto();
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
@@ -140,9 +176,11 @@ export function Gallery({ embedded = false, siteLanguage } = {}) {
 
   const Tag = embedded ? "div" : "main";
   return <Tag className={embedded ? "gallery gallery-embedded" : "gallery"} data-renderer={staticGallery ? 'photo' : ready ? 'webgl' : 'loading'}
-    data-focus={focused} onKeyDown={handleKey} tabIndex={0} aria-label={t('Project Portfolio')} ref={ui}>
-    {(!ready || staticGallery) && <div className="gallery-fallback" aria-hidden={!staticGallery}>
-      <img src={photo.src} alt={staticGallery ? t(photo.alt) : ''} />
+    data-focus={focused} onKeyDown={handleKey} tabIndex={0} role={embedded ? 'region' : undefined}
+    aria-label={t('Project Portfolio')} aria-describedby={instructionsId} ref={ui}>
+    <p id={instructionsId} className="gallery-instructions">{browsingInstructions[language][0]}{!staticGallery && ready && ` ${browsingInstructions[language][1]}`}</p>
+    {(!ready || staticGallery) && <div className="gallery-fallback">
+      <img src={photo.src} alt={t(photo.alt)} />
     </div>}
     <div className="canvas-mount" ref={mount} aria-hidden="true" />
     {!embedded && <header className="gallery-nav">
@@ -158,24 +196,31 @@ export function Gallery({ embedded = false, siteLanguage } = {}) {
     <div className="gallery-bar">
       <div className="gallery-project-info" ref={details} aria-live="polite" aria-atomic="true">
         <p>{t(photo.category)}</p>
-        <h2>{t(photo.brand)}</h2>
-        {photo.desc && <span>{t(photo.desc)}</span>}
+        <h2>{photoTitle}</h2>
+        {description && <span>{description}</span>}
       </div>
       <span className="gallery-hint" aria-hidden="true"><span>{hint}</span><span>{touchHint}</span><ArrowDownRight size={14} /></span>
       <div className="gallery-controls">
         <span className="gallery-count" dir="ltr">{number(active + 1)} <i>/</i> {number(PROJECTS.length)}</span>
-        <button type="button" aria-label={prev} title={prev} disabled={!staticGallery && (!entryDone || focused)}
+        <button type="button" aria-label={prev} title={prev} disabled={focused}
           onClick={() => step(-1)}><ArrowLeft size={18} /></button>
-        <button type="button" aria-label={next} title={next} disabled={!staticGallery && (!entryDone || focused)}
+        <button type="button" aria-label={next} title={next} disabled={focused}
           onClick={() => step(1)}><ArrowRight size={18} /></button>
-        {!staticGallery && <>
+        {<>
           <button type="button" ref={focusButton} aria-label={focus} title={focus} hidden={focused}
-            disabled={!entryDone} onClick={() => engine.current?.openFocus()}><Expand size={17} /></button>
+            onClick={openPhoto}><Expand size={17} /></button>
           <button type="button" ref={closeButton} aria-label={close} title={close} hidden={!focused}
             onClick={closePhoto}><X size={19} /></button>
         </>}
       </div>
     </div>
+    <dialog className="gallery-photo-dialog" ref={photoDialog} aria-label={photoTitle} onClose={() => {
+      setPhotoOpen(false);
+      focusButton.current?.focus({ preventScroll: true });
+    }}>
+      {photoOpen && <img src={photo.fullSrc} alt={t(photo.alt)} />}
+      <form method="dialog"><button type="submit" aria-label={close}><X size={20} /></button></form>
+    </dialog>
     <span className="cursor-label" ref={cursor} aria-hidden="true">{focus}</span>
   </Tag>;
 }

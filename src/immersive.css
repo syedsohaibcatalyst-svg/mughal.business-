@@ -10,7 +10,7 @@ body { background: var(--scene-paper); }
   transition: background-color .3s, border-color .3s, box-shadow .3s;
   --liquid-reflect: .19; --liquid-frost: .8px;
 }
-@media(min-width:1181px) {
+@media(--site-desktop) {
   .navbar.glass { max-width: 1296px; min-height: 76px; padding-block: 9px; gap: clamp(16px,2vw,29px); }
   .navbar.glass.is-compact { min-height: 68px; padding-block: 7px; }
   .navbar .nav-links { gap: clamp(2px,.45vw,8px); }
@@ -111,9 +111,15 @@ html[dir=rtl] .section-heading h1 { letter-spacing: 0; }
 .contact-whatsapp summary::after { content: '+'; margin-inline-start: auto; }
 .contact-whatsapp[open] summary::after { content: '−'; }
 .contact-whatsapp-numbers { display: grid; gap: 6px; margin-top: 6px; }
+.standalone-projects > #projects {
+  display: grid;
+  grid-template-columns: var(--page-gutter) minmax(0, 1fr) var(--page-gutter);
+  padding-inline: 0;
+}
+.standalone-projects > #projects > * { grid-column: 2; }
+.standalone-projects > #projects > .immersive-portfolio { grid-column: 1 / -1; }
 .immersive-portfolio {
-  width: 100vw;
-  margin: 0 calc(50% - 50vw) clamp(30px,5vw,80px);
+  margin-block-end: clamp(30px,5vw,80px);
   height: min(84svh,800px);
   min-height: 450px;
   background: var(--scene-ink);
@@ -122,6 +128,9 @@ html[dir=rtl] .section-heading h1 { letter-spacing: 0; }
 .immersive-poster { width: 100%; height: 100%; object-fit: cover; filter: brightness(.72); }
 .immersive-portfolio .gallery-embedded { height: 100%; color: var(--scene-paper); }
 .gallery-embedded .gallery-bar { color: var(--scene-paper); padding-inline-end: calc(clamp(16px,3vw,32px) + 120px); }
+@media (--site-drawer) {
+  .gallery-embedded .gallery-bar { padding-inline-end: clamp(16px, 3vw, 32px); }
+}
 .gallery-embedded .gallery-bar::before { background: linear-gradient(transparent,#0a1720ed 87%); }
 .gallery-embedded .gallery-controls button { border-color: #e2bf8370; }
 .gallery-embedded .gallery-fallback img { object-fit: contain; padding-block: 10px 110px; }
@@ -220,7 +229,8 @@ footer>small { margin-top: 18px; padding-block-start: 15px; padding-inline-end: 
   .home-project-grid { grid-template-columns: minmax(0,1fr); }
   .portfolio-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-@media(max-width:760px) {
+@media(--site-mobile) {
+  .standalone-projects > #projects > .immersive-portfolio { grid-column: 2; }
   .immersive-portfolio { min-height: 370px; height: min(70svh,560px); }
   :is(.home-hero.hero-refined,.profile-hero)::after {
     background: linear-gradient(var(--hero-light-angle),#0b2029bd 0%,#0b20294d 100%),linear-gradient(0deg,#081a23af,transparent 64%);

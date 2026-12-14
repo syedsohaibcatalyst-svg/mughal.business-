@@ -12,14 +12,15 @@
   --brand-muted: #526166;
   --tracking-display: -.02em;
   --tracking-label: .11em;
-  --type-body: 16px;
-  --type-caption: 12px;
+  --type-body: clamp(1rem, .95rem + .23vw, 1.1875rem);
+  --type-ui: clamp(.9375rem, .9rem + .18vw, 1.0625rem);
+  --type-caption: clamp(.875rem, .84rem + .16vw, 1rem);
   --radius-architectural: 12px;
   --ink: var(--brand-ink);
   --muted: var(--brand-muted);
   color: var(--brand-ink);
   background: var(--brand-stone);
-  font-size: var(--type-body);
+  font-size: 100%;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
 }
@@ -68,11 +69,11 @@ footer>small,.image-stamp span,.expertise-number { font-size: var(--type-caption
 }
 html[dir=rtl] { --tracking-display: 0em; --tracking-label: 0em; }
 html[dir=rtl] .hero-trust small { letter-spacing: 0; }
-@media(max-width:1180px) {
+@media(--site-drawer) {
   .navbar .brand img { width: 80px; height: 44px; }
   .navbar.is-compact .brand img { width: 74px; height: 40px; }
 }
-@media(max-width:760px) {
+@media(--site-mobile) {
   .hero-refined .eyebrow { font-size: 11px; letter-spacing: .07em; }
   .hero-trust small { font-size: 10px; letter-spacing: .035em; }
   .hero-trust strong,.hero-trust a { font-size: 12px; }

@@ -1,0 +1,107 @@
+.site-work-media {
+  margin-block: clamp(26px, 4vw, 56px);
+}
+
+.site-work-media h2 {
+  margin-block-end: clamp(12px, 2.4vw, 26px);
+  font-size: clamp(25px, 4vw, 45px);
+}
+
+.project-media-photos,
+.project-media-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
+  gap: 10px;
+}
+
+.project-media-photos a,
+.site-work-photos button,
+.project-media-videos details {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #10252f20;
+  border-radius: var(--project-media-radius);
+  background: #fff;
+}
+
+.project-media-photos a:hover span, .site-work-photos button:hover span { text-decoration: underline; }
+
+.project-media-photos img,
+.project-media-videos video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #10252f;
+}
+
+.project-media-photos span {
+  display: block;
+  padding: var(--project-caption-padding);
+  font-size: var(--project-caption-size);
+  line-height: 1.35;
+}
+
+.project-media-videos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.project-media-videos video { aspect-ratio: 16 / 9; object-fit: contain; }
+.site-work-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.site-work-photos button { padding: 0; text-align: start; color: #10252f; cursor: pointer; }
+.site-work-photos img { aspect-ratio: 16 / 10; object-position: center; }
+.site-work-photos span { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.site-work-photos svg, .project-media-videos svg { flex: none; }
+.site-videos-heading { margin: 16px 0 8px; font-size: 1rem; }
+.project-media-videos summary {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; list-style: none;
+  padding: 6px 12px; color: #10252f; cursor: pointer; font-size: .875rem; font-weight: 650;
+}
+.project-media-videos summary::-webkit-details-marker { display: none; }
+.project-media-videos summary svg:last-child { margin-inline-start: auto; }
+.project-media-videos details[open] summary svg:last-child { transform: rotate(180deg); }
+.site-photo-viewer {
+  position: fixed; inset: 0; margin: auto; width: fit-content; max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: 0; border: 0; border-radius: var(--project-media-radius); background: #10252f; color: white;
+}
+.site-photo-viewer::backdrop { background: #091218df; }
+.site-photo-viewer figure { margin: 0; }
+.site-photo-viewer img { display: block; max-width: 100%; max-height: 75vh; width: auto; height: auto; object-fit: contain; }
+.site-photo-viewer figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: var(--project-caption-padding); font-size: var(--project-caption-size); }
+.site-photo-viewer button {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border: 1px solid #ffffff80; border-radius: 50%; background: #10252f; color: white; cursor: pointer;
+}
+.site-photo-viewer form button { position: absolute; inset-block-start: 6px; inset-inline-end: 6px; }
+.photo-viewer-navigation { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+[dir=rtl] .photo-viewer-navigation svg { transform: scaleX(-1); }
+.leader-photo-stack { align-self: start; }
+.leader-photo-stack .leader-photo { position: relative; inset-block-start: auto; }
+.leader-office-photo {
+  display: block;
+  width: min(52%, 195px);
+  height: auto;
+  margin-block-start: 12px;
+  border-radius: 9px;
+}
+
+@media (min-width: 901px) {
+  .leader-photo-stack { position: sticky; inset-block-start: 125px; }
+}
+
+@media (max-width: 640px) {
+  .site-work-photos { gap: 6px; }
+  .site-work-photos span { min-height: 44px; padding: 5px; font-size: .78rem; }
+  .site-work-photos span svg { display: none; }
+  .project-media-videos { grid-template-columns: minmax(0, 1fr); }
+}
+:root {
+  --project-media-radius: var(--radius-architectural, 12px);
+  --project-media-padding: clamp(14px, 1.8vw, 24px);
+  --project-caption-padding: 8px 10px;
+  --project-caption-size: .875rem;
+}

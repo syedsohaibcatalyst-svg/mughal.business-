@@ -1,0 +1,381 @@
+body { font-size: var(--type-body); }
+
+main p { line-height: 1.65; }
+
+main :is(
+  .section-heading p, .copy p, .mobile-copy p, .profile-lead .copy p,
+  .closing-inner p, .contact-band p, .service-card p, .expertise-card p,
+  .project-info p, .portfolio-overlay p, .international-projects .project-info p
+) { font-size: var(--type-body); line-height: 1.65; }
+
+.hero-refined .hero-copy > p,
+.profile-hero-desc { font-size: var(--type-body); line-height: 1.6; }
+
+.section-heading p { max-inline-size: 48ch; }
+
+:is(.eyebrow, .red-kicker, .section-heading > small, .home-owner-inner small,
+  .contact-band small, .statement-inner small, .signature small, .project-detail-kicker,
+  .hero-feature > small, .hero-trust small, .image-label, .image-stamp span,
+  .project-info > span, .portfolio-overlay > span, .project-info .eyebrow) {
+  font-size: var(--type-caption);
+  letter-spacing: min(.06em, var(--tracking-label));
+  line-height: 1.45;
+}
+
+.hero-refined .eyebrow,
+.hero-refined .hero-copy > .hero-next-step,
+.hero-photo-note,
+.hero-project-type,
+.hero-trust :is(strong, a),
+.hero-feature p,
+.hero-feature > a,
+.gallery-embedded .gallery-project-info span,
+.gallery-embedded .gallery-count,
+.gallery-embedded .gallery-hint {
+  font-size: var(--type-ui);
+}
+
+.gallery-embedded .gallery-project-info p,
+.leadership-letter figcaption,
+.leader-photo-stack figcaption .leader-photo-caption span,
+footer > small { font-size: var(--type-caption); }
+
+.navbar .nav-links a,
+.navbar a.quote-cta,
+.navbar .is-compact-selector > .language,
+.navbar .liquid-select select.language,
+main .btn,
+.hero-refined .hero-actions .btn,
+.profile-hero-actions .btn,
+main .text-link,
+.home-feature-project > span,
+.home-feature-links a,
+.footer-links a,
+.service-work-link,
+.service-group .mobile-service summary,
+.mobile-service summary,
+.mobile-copy summary,
+.project-map-link,
+.property-amenities summary,
+.project-media-videos summary,
+.project-detail-wa a {
+  font-size: var(--type-ui);
+  line-height: 1.4;
+}
+
+footer > p { font-size: var(--type-body); }
+
+:root { --project-caption-size: var(--type-caption); }
+
+.client-feature h3,
+.mobile-reference-strip .client-feature h3,
+.relationship-references h4,
+.site-work-photos span,
+.property-features li,
+.property-media-note,
+.turkiye-hero figcaption {
+  font-size: var(--type-caption);
+  line-height: 1.4;
+}
+
+.home-owner-inner {
+  grid-template-columns: minmax(0, min(37%, 29rem)) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 88px);
+}
+
+.home-owner-inner img,
+.intro-grid > img,
+.story-image-wrap,
+.story-image-wrap img,
+.leader-photo-stack .leader-photo,
+.leader-photo-stack .leader-photo img {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.home-owner-inner img,
+.intro-grid > img,
+.story-image-wrap img,
+.leader-photo-stack .leader-photo img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.intro-grid > img,
+.story-image-wrap img { aspect-ratio: auto 4 / 3; }
+
+.home-page #about .intro-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.75vw, 76px);
+}
+
+.home-page #about .intro-grid > :is(img, .copy) { translate: none; }
+
+.home-page #about .copy h3 {
+  max-inline-size: 22ch;
+  margin-block: 0 clamp(12px, 1.4vw, 24px);
+  font-size: clamp(2rem, 3vw, 3.75rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.home-page #about .copy p {
+  max-inline-size: 55ch;
+  margin-block: 0 clamp(14px, 1.5vw, 25px);
+  color: var(--brand-slate);
+  font-size: clamp(1.0625rem, .8rem + .64vw, 1.625rem);
+  line-height: 1.6;
+}
+
+.home-page #about .copy .text-link {
+  min-height: 48px;
+  font-size: clamp(1rem, .85rem + .34vw, 1.25rem);
+}
+
+.home-owner-inner img,
+.leader-photo-stack .leader-photo img { aspect-ratio: auto 1057 / 1440; }
+
+.story-image-wrap img,
+.leader-photo-stack .leader-photo img { transform: none; }
+
+.home-owner-inner h2 { margin-block: 12px 16px; }
+.home-owner-inner p {
+  max-inline-size: 52ch;
+  color: var(--brand-slate);
+  font-size: clamp(1.0625rem, .99rem + .4vw, 1.375rem);
+  line-height: 1.65;
+}
+
+.home-project-grid .project-card img,
+.site-work-photos img,
+.property-photo img {
+  object-fit: contain;
+  object-position: center;
+  background: #e9e6de;
+}
+
+.home-project-grid .project-card:hover img { transform: none; }
+
+.section-heading {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 10px;
+  margin-block-end: clamp(22px, 3vw, 44px);
+}
+
+.section-heading > small { margin-block-end: 0; }
+.section-heading :is(h1, h2) { max-inline-size: 24ch; text-wrap: wrap; }
+.section-heading p { max-inline-size: 64ch; }
+
+.service-group + .service-group {
+  border-block-start: 1px solid #ffffff25;
+  padding-block-start: clamp(20px, 3vw, 40px);
+}
+
+.service-group .expertise-grid { align-items: stretch; }
+
+.project-destinations a,
+.service-category-index a,
+.home-service-proof > span:first-of-type { font-size: var(--type-ui); }
+
+.company-page > .profile-hero { padding-inline: var(--page-gutter); }
+
+@media (--site-desktop) {
+  .navbar .nav-links {
+    justify-content: center;
+    gap: clamp(5px, 1vw, 20px);
+  }
+}
+
+@media not all and (--site-mobile) {
+  .home-hero.hero-refined {
+    padding-block: clamp(108px, 14vh, 176px) clamp(48px, 8vh, 100px);
+    padding-inline: clamp(32px, 4.5vw, 110px);
+  }
+
+  .home-hero.hero-refined::after,
+  html[dir=rtl] .home-hero.hero-refined::after {
+    background:
+      linear-gradient(var(--hero-light-angle, 90deg), #0b2029ec, #0b2029ab 39%, #13293932 69%, #142d3d0d),
+      linear-gradient(0deg, #081a23b3, transparent 60%);
+  }
+
+  .home-hero .hero-editorial { display: block; }
+  .home-hero.hero-refined .hero-copy { max-inline-size: min(88%, 84rem); }
+
+  .home-hero.hero-refined h1,
+  html[dir=rtl] .home-hero.hero-refined h1 {
+    max-inline-size: none;
+    font-size: clamp(3.15rem, 6.65vw, 7.25rem);
+    line-height: 1.02;
+    font-weight: 600;
+    text-wrap: wrap;
+    margin-block-end: clamp(16px, 2vw, 30px);
+  }
+
+  html[dir=rtl] .home-hero.hero-refined h1 { line-height: 1.35; }
+
+  .home-hero.hero-refined .eyebrow {
+    max-inline-size: 46rem;
+    margin-block-end: clamp(12px, 1.5vw, 22px);
+  }
+
+  .home-hero.hero-refined .hero-copy > p {
+    max-inline-size: min(100%, 58ch);
+    font-size: clamp(1.125rem, 1.53vw, 1.625rem);
+    line-height: 1.55;
+  }
+
+  .home-hero.hero-refined .hero-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-start: clamp(18px, 2.4vw, 34px);
+  }
+
+  .home-hero.hero-refined .hero-actions .btn {
+    min-height: clamp(52px, 4.1vw, 66px);
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    padding-inline: clamp(18px, 2vw, 32px);
+  }
+}
+
+.navbar a.mobile-header-quote { display: none; }
+
+.footer-links a { min-height: 44px; }
+.whatsapp-dock > button { background: #0e774f; }
+.whatsapp-dock-panel { order: -1; }
+.whatsapp-dock-panel[hidden] { display: none; }
+
+:is(.hero, .profile-hero, .soft, .expertise-section, .contact-section, .gallery-embedded, .site-photo-viewer, footer)
+  :focus-visible {
+  outline-color: var(--brand-gold-light);
+  box-shadow: 0 0 0 2px var(--brand-ink);
+}
+
+.whatsapp-dock a:focus-visible { outline-offset: -3px; }
+
+@media (--site-desktop) {
+  html { scroll-padding-block-end: max(82px, calc(64px + env(safe-area-inset-bottom))); }
+}
+
+@media (--site-mobile) {
+  .home-page #about .intro-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .home-page #about .copy h3 { font-size: clamp(1.625rem, 6.8vw, 2rem); }
+
+  .navbar.glass,
+  .navbar.glass.is-compact { gap: 8px; padding-inline: 8px; }
+  .navbar a.mobile-header-quote {
+    display: inline-flex;
+    justify-content: center;
+    margin-inline-start: auto;
+    padding-inline: 12px;
+    min-height: 44px;
+    max-inline-size: 53%;
+    font-size: .875rem;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+  .navbar .nav-actions > .quote-cta { display: none; }
+  .navbar .nav-links { gap: 8px; }
+  .navbar .nav-links a { border-radius: 8px; background: #889c9f19; }
+  .navbar .nav-links a[aria-current] { box-shadow: inset 0 0 0 1px currentColor; }
+  .navbar .mobile-languages { gap: 8px; }
+
+  .home-hero.hero-refined,
+  .company-page > .profile-hero {
+    display: grid;
+    padding: calc(88px + env(safe-area-inset-top)) var(--page-gutter) 16px;
+    gap: 18px;
+    background: #10252f;
+  }
+  .home-hero.hero-refined::after,
+  .company-page > .profile-hero::after { background: none; }
+  :is(.home-hero, .profile-hero) :is(.hero-copy, .profile-hero-content) {
+    transform: none;
+  }
+  :is(.home-hero, .profile-hero) :is(.hero-copy, .profile-hero-content) :is(h1, p) {
+    text-shadow: none;
+  }
+  .home-hero .hero-visual,
+  .company-page .profile-hero-image {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .home-hero.hero-refined .hero-visual img,
+  .company-page .profile-hero-image > img {
+    transform: none;
+    object-position: center;
+    filter: none;
+  }
+  .company-page .image-stamp { display: none; }
+  .home-hero.hero-refined .hero-actions,
+  .company-page .profile-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.25rem), 1fr));
+    gap: 8px;
+  }
+  .home-hero.hero-refined .hero-actions .btn,
+  .company-page .profile-hero-actions .btn {
+    justify-content: center;
+    min-height: 48px;
+    text-align: center;
+    white-space: normal;
+  }
+  .home-feature-strip { padding-block: 8px; border-block-start-color: #ffffff2e; }
+  .home-feature-links { gap: 0 16px; }
+  .home-feature-links a { gap: 6px; }
+
+  .company-section-nav { gap: 8px; }
+  .company-section-nav a { flex: 1 0 auto; justify-content: center; padding-inline: 8px; }
+  .company-page > :is(#company, #leadership, #relationships) { scroll-margin-block-start: 52px; }
+
+  .standalone-services > #services,
+  .standalone-projects > #projects,
+  .standalone-contact > #contact {
+    padding-block-start: calc(88px + env(safe-area-inset-top));
+  }
+  .service-category-index,
+  .standalone-projects .project-destinations,
+  .turkiye-section-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .service-category-index a,
+  .standalone-projects .project-destinations a,
+  .turkiye-section-index a { min-height: 48px; }
+  .service-category-index a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .section-heading { row-gap: 6px; }
+  .service-group .expertise-grid { align-items: start; gap: 8px; }
+  .service-group .mobile-service summary { min-height: 52px; padding-inline-start: 12px; }
+  .service-group .mobile-service summary > span { gap: 10px; }
+  .gallery-embedded .gallery-controls { gap: 8px; }
+
+  .standalone-contact > #contact { background: #10252f; }
+  .standalone-contact .contact-band.liquid-surface {
+    gap: 18px;
+    background: #162f3b;
+    padding: clamp(16px, 5vw, 24px);
+  }
+  #contact .contact-buttons { gap: 8px; }
+  #contact .contact-buttons :is(a, summary) { min-height: 48px; }
+
+  .home-hero.hero-refined h1 { text-wrap: wrap; }
+  .home-owner-inner { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .home-owner-inner img { max-inline-size: 27rem; }
+  .home-owner-inner h2 { margin-block: 7px 10px; }
+  .home-owner-inner .text-link { margin-block-start: 12px; }
+  #contact .contact-buttons :is(a, summary) { font-size: var(--type-ui); }
+}
+
+@media (max-width: 400px) {
+  .standalone-services .service-group .expertise-grid { grid-template-columns: minmax(0, 1fr); }
+  #contact .contact-buttons { grid-template-columns: minmax(0, 1fr); }
+}

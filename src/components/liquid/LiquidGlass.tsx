@@ -157,14 +157,11 @@ export function LiquidLink({ children, className = '', ...props }: AnchorHTMLAtt
 }
 
 export function LiquidSelect({ value, onChange, label, compact = false }: { value: 'en' | 'ur' | 'tr'; onChange: (value: 'en' | 'ur' | 'tr') => void; label: string; compact?: boolean }) {
-  const names = { en: 'ENGLISH', ur: 'اردو', tr: 'TÜRKÇE' };
-  const next = { en: 'ur', ur: 'tr', tr: 'en' } as const;
-  const nextNames = { en: 'Urdu', ur: 'Turkish', tr: 'English' };
+  const names = { en: 'English', ur: 'اردو', tr: 'Türkçe' };
   return <div className={`liquid-select${compact ? ' is-compact-selector' : ''}`}>
-    <button type="button" aria-label={`${label}. ${names[value]}. Next: ${nextNames[value]}`}
-      title={`Next language: ${nextNames[value]}`} className="language liquid-surface"
-      onClick={() => onChange(next[value])}>
-      <GlassLayer control /><span lang={value}>{names[value]}</span>
-    </button>
+    <select className="language" aria-label={label} value={value}
+      onChange={event => onChange(event.currentTarget.value as keyof typeof names)}>
+      {(['en', 'ur', 'tr'] as const).map(option => <option key={option} value={option} lang={option}>{names[option]}</option>)}
+    </select>
   </div>;
 }

@@ -1,6 +1,6 @@
-import { GlassLayer, LiquidLink } from './liquid/LiquidGlass';
+import { LiquidLink } from './liquid/LiquidGlass';
 import './home-hero.css';
-import { ContactLink, HeroContactDock } from './ContactLink';
+import { featuredProjectHref, featuredProjects } from '../content/featured-projects';
 
 // Evidence: existing home/project and profile/company content in pages.json.
 // Service coverage follows the supplied project brief.
@@ -10,37 +10,25 @@ const copy = {
     eyebrow: 'BUILDING CONSTRUCTION · CIVIL WORKS · SPECIALIST INSTALLATION',
     headline: 'Construction expertise.',
     accent: 'Across Pakistan.',
-    description: 'One construction partner for building, civil, steel fabrication and MEP works—coordinating residential, commercial and industrial projects across Pakistan.',
+    description: 'One construction partner for building, civil, steel fabrication and MEP works for residential, commercial and industrial projects.',
     quote: 'Discuss Your Project',
-    projects: 'Explore Our Work',
-    next: 'Share your project scope, location and requirements with our team.',
-    coverageLabel: 'SERVICE COVERAGE', coverage: 'Across Pakistan',
-    ownerLabel: 'OWNER-LED', owner: 'Abid Mughal',
-    featured: 'FEATURED PROJECT', project: 'Naya Nazimabad',
-    category: 'Construction project',
-    detail: 'Explore the project photographs and wider construction portfolio.',
-    view: 'View project portfolio',
-    caption: 'Naya Nazimabad · Photograph from the company portfolio',
+    projects: 'View Full Portfolio',
+    featured: 'Featured Projects',
+    view: 'View project details',
     photoAlt: 'Construction site at Naya Nazimabad, shown in the AL Mughal Associates portfolio',
-    profile: 'Company profile',
+    about: 'About us',
   },
   ur: {
     eyebrow: 'عمارتوں کی تعمیر · سول ورکس · خصوصی تنصیبات',
     headline: 'تعمیرات میں مہارت۔',
     accent: 'پورے پاکستان میں۔',
-    description: 'تعمیرات، سول ورکس، اسٹیل فیبریکیشن اور مکینیکل، الیکٹریکل و پلمبنگ کے لیے ایک تعمیراتی شراکت دار—پورے پاکستان میں رہائشی، تجارتی اور صنعتی منصوبوں کی مربوط تکمیل۔',
+    description: 'تعمیرات، سول ورکس، اسٹیل فیبریکیشن اور مکینیکل، الیکٹریکل و پلمبنگ کے لیے ایک تعمیراتی شراکت دار، رہائشی، تجارتی اور صنعتی منصوبوں کے لیے۔',
     quote: 'اپنے منصوبے پر بات کریں',
-    projects: 'ہمارا کام دیکھیں',
-    next: 'اپنے منصوبے کی نوعیت، مقام اور ضروریات ہماری ٹیم کو بتائیں۔',
-    coverageLabel: 'خدمات کا دائرہ', coverage: 'پورا پاکستان',
-    ownerLabel: 'مالک کی سربراہی میں', owner: 'عابد مغل',
-    featured: 'نمایاں منصوبہ', project: 'نیا ناظم آباد',
-    category: 'تعمیراتی منصوبہ',
-    detail: 'منصوبے کی تصاویر اور تعمیراتی کاموں کا مکمل پورٹ فولیو دیکھیں۔',
-    view: 'منصوبوں کا پورٹ فولیو دیکھیں',
-    caption: 'نیا ناظم آباد · کمپنی کے پورٹ فولیو سے تصویر',
+    projects: 'مکمل پورٹ فولیو دیکھیں',
+    featured: 'نمایاں منصوبے',
+    view: 'منصوبے کی تفصیلات دیکھیں',
     photoAlt: 'ال مغل ایسوسی ایٹس کے پورٹ فولیو میں شامل نیا ناظم آباد کی تعمیراتی سائٹ',
-    profile: 'کمپنی پروفائل',
+    about: 'ہمارے بارے میں',
   },
   tr: {
     eyebrow: 'BİNA İNŞAATI · ALTYAPI · UZMANLIK GEREKTİREN UYGULAMALAR',
@@ -48,56 +36,44 @@ const copy = {
     accent: 'Pakistan genelinde.',
     description: 'Konut, ticari ve endüstriyel projelerde bina, altyapı, çelik imalat ve mekanik-elektrik-tesisat işlerini koordine eden tek bir inşaat ortağı.',
     quote: 'Projenizi Görüşün',
-    projects: 'Çalışmalarımızı Keşfedin',
-    next: 'Projenizin kapsamını, konumunu ve ihtiyaçlarını ekibimizle paylaşın.',
-    coverageLabel: 'HİZMET BÖLGESİ', coverage: 'Pakistan genelinde',
-    ownerLabel: 'KURUCU YÖNETİMİNDE', owner: 'Abid Mughal',
-    featured: 'ÖNE ÇIKAN PROJE', project: 'Naya Nazimabad',
-    category: 'İnşaat projesi',
-    detail: 'Proje fotoğraflarını ve kapsamlı inşaat portföyünü inceleyin.',
-    view: 'Proje portföyünü görüntüle',
-    caption: 'Naya Nazimabad · Şirket portföyünden fotoğraf',
+    projects: 'Tüm Portföyü Görün',
+    featured: 'Öne Çıkan Projeler',
+    view: 'Proje detaylarını görün',
     photoAlt: 'AL Mughal Associates portföyündeki Naya Nazimabad inşaat sahası',
-    profile: 'Şirket profili',
+    about: 'Hakkımızda',
   },
 };
 
 export function HomeHero({ language }: { language: 'en' | 'ur' | 'tr' }) {
   const text = copy[language];
-  return <section className="hero home-hero hero-refined" aria-labelledby="home-hero-title">
-    <div className="hero-visual">
-      <img src="/images/profile-naya-nazimabad.jpg" alt={text.photoAlt}
-        fetchPriority="high" decoding="async" width="1280" height="960" />
-    </div>
-    <div className="hero-editorial">
-      <div className="hero-copy">
-        <span className="eyebrow">{text.eyebrow}</span>
-        <h1 id="home-hero-title">{text.headline}<span>{text.accent}</span></h1>
-        <p>{text.description}</p>
-        <div className="hero-actions">
-          <a className="btn red" href="#contact">{text.quote}<span aria-hidden="true">↗</span></a>
-          <LiquidLink className="btn outline" href="#projects">{text.projects}<span aria-hidden="true">↓</span></LiquidLink>
+  const project = featuredProjects.find(item => item.slug === 'naya-nazimabad');
+  const name = { en: 'Naya Nazimabad', ur: 'نیا ناظم آباد', tr: 'Naya Nazimabad' }[language];
+  return <>
+    <section className="hero home-hero hero-refined" aria-labelledby="home-hero-title">
+      <div className="hero-editorial">
+        <div className="hero-copy">
+          <span className="eyebrow">{text.eyebrow}</span>
+          <h1 id="home-hero-title">{text.headline}{' '}<span>{text.accent}</span></h1>
+          <p>{text.description}</p>
+          <div className="hero-actions">
+            <a className="btn red" href="/contact#quote">{text.quote}<span aria-hidden="true">↗</span></a>
+            <LiquidLink className="btn outline" href="/projects">{text.projects}<span aria-hidden="true">↗</span></LiquidLink>
+          </div>
         </div>
-        <p className="hero-next-step">{text.next}</p>
-        <div className="hero-trust" aria-label={language === 'ur' ? 'کمپنی اور صلاحیتوں کا تعارف' : language === 'tr' ? 'Şirket ve uzmanlık alanları' : 'Company and capability overview'}>
-          <div><small>{text.coverageLabel}</small><strong>{text.coverage}</strong></div>
-          <div><small>{text.ownerLabel}</small><strong>{text.owner}</strong></div>
-        </div>
-        <HeroContactDock language={language}>
-          <ContactLink href="tel:03332139559">☎ 03332139559</ContactLink>
-          <ContactLink href="tel:03228272122">03228272122</ContactLink>
-          <ContactLink href="mailto:mamughal70@gmail.com">✉ mamughal70@gmail.com</ContactLink>
-        </HeroContactDock>
       </div>
-      <aside className="hero-feature liquid-surface" aria-label={text.featured}>
-        <GlassLayer />
-        <small>{text.featured}</small>
-        <h2>{text.project}</h2>
-        <span className="hero-project-type">{text.category}</span>
-        <p>{text.detail}</p>
-        <a href="/projects">{text.view}<span aria-hidden="true">↗</span></a>
-      </aside>
-    </div>
-    <div className="hero-photo-note"><span>{text.caption}</span><a href="/company">{text.profile} ↗</a></div>
-  </section>;
+      <div className="hero-visual">
+        <img src="/images/profile-naya-nazimabad.jpg" alt={text.photoAlt}
+          fetchPriority="high" decoding="async" width="1280" height="960" />
+      </div>
+    </section>
+    <aside className="home-feature-strip" aria-label={text.featured}>
+      {project && <a className="home-feature-project" href={featuredProjectHref(project.slug)} aria-label={`${name} · ${text.view}`}>
+        <strong>{name}</strong><span>{text.view} <span aria-hidden="true">↗</span></span>
+      </a>}
+      <div className="home-feature-links">
+        <a href="#projects">{text.featured} <span aria-hidden="true">↓</span></a>
+        <a href="#about">{text.about} <span aria-hidden="true">↓</span></a>
+      </div>
+    </aside>
+  </>;
 }

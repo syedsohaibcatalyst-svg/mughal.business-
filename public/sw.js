@@ -1,5 +1,5 @@
-const CACHE = 'al-mughal-shell-v2';
-const SHELL = ['/index.html', '/profile.html'];
+const CACHE = 'al-mughal-shell-v3';
+const SHELL = ['/', '/company', '/services', '/projects', '/contact'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));

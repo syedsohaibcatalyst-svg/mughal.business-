@@ -1,0 +1,116 @@
+.navbar .liquid-select select.language {
+  display: block;
+  appearance: auto;
+  cursor: pointer;
+  border-style: solid;
+  border-width: 1px;
+}
+.navbar .language option { color: #142021; background: #f5f4ef; }
+.hero-photo-note > a[href="#about"] { min-height: 44px; gap: 5px; }
+
+.company-section-nav {
+  position: sticky;
+  inset-block-start: 110px;
+  z-index: 8;
+  display: flex;
+  gap: clamp(8px, 2vw, 28px);
+  overflow-x: auto;
+  padding-inline: var(--page-gutter, 18px);
+  background: #f5f4ef;
+  color: #142021;
+  border-block-end: 1px solid #14202126;
+}
+.company-section-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  border-block-end: 2px solid transparent;
+}
+.company-section-nav a[aria-current] { border-color: var(--brand-gold-ink); font-weight: 700; }
+.company-page > :is(#company, #leadership, #relationships),
+#relationships > :is(#clients, #partners, #architects) { scroll-margin-top: 50px; }
+.relationships-header { padding: clamp(26px, 5vw, 58px) var(--page-gutter) 0; }
+.relationships-header h2 { margin-block: 0 12px; font-size: clamp(26px, 4vw, 46px); }
+.relationship-rows { display: grid; gap: 20px; }
+.relationship-rows h3 { margin-block: 0 10px; font-size: clamp(17px, 2vw, 24px); }
+.relationship-rows .client-carousel { max-width: none; }
+.relationship-logo {
+  flex: 0 0 var(--client-card-width); min-width: 0; min-height: 85px; display: grid; place-items: center;
+  border: 1px solid #10252f1a; border-radius: var(--project-media-radius); background: #fff; padding: 10px;
+}
+.relationship-logo img { display: block; width: min(100%, 140px); height: 60px; object-fit: contain; }
+.relationship-references { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+.relationship-references .client-feature { min-width: 0; grid-template-rows: clamp(62px, 10vw, 140px) auto; border-radius: var(--project-media-radius); }
+.relationship-references .client-feature-media { border-radius: 0; }
+.relationship-references h4 { padding: var(--project-caption-padding); font-size: var(--project-caption-size); font-weight: 650; text-align: center; }
+.relationship-references .unnamed-reference { color: #53656a; font-weight: 500; }
+.company-page #relationships #clients.section { padding-block-start: clamp(18px, 3vw, 34px); }
+@media (--site-drawer) { .company-section-nav { inset-block-start: 96px; } }
+@media (--site-mobile) {
+  .company-section-nav { inset-block-start: calc(76px + env(safe-area-inset-top, 0px)); }
+  .relationship-rows .client-carousel { --client-visible: 2.25; }
+  .relationship-rows .client-carousel-row { gap: 4px; }
+  .relationship-references {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 43%; overflow-x: auto;
+    scrollbar-width: none; scroll-snap-type: inline proximity; padding-block: 3px;
+  }
+  .relationship-references::-webkit-scrollbar { display: none; }
+  .relationship-references .client-feature { scroll-snap-align: start; }
+}
+
+.quote-enquiry {
+  margin-block-start: clamp(16px, 3vw, 32px);
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid #ffffff40;
+  border-radius: 12px;
+  background: #10252f;
+}
+.quote-enquiry h2 { margin: 0; font-size: clamp(23px, 3vw, 34px); }
+.quote-enquiry p { margin-block: 8px 0; }
+.quote-enquiry-links { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; }
+.quote-enquiry-links a { min-height: 44px; }
+.contact-band .contact-enquiry-hint { margin-block-start: 8px; }
+.portfolio-contact-link { display: none; }
+@media (--site-drawer) {
+  .portfolio-contact-link {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    padding: 8px 13px; border: 1px solid #17694b64; border-radius: 8px; background: #eff8ef;
+    color: #103f2e; font-weight: 650; justify-self: start;
+  }
+  .portfolio-contact-link:hover { text-decoration: underline; }
+  .whatsapp-dock { position: static; align-items: flex-end; padding: 6px var(--page-gutter) max(8px,env(safe-area-inset-bottom)); background: #0b1f29; }
+}
+
+.client-carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 6px; }
+.client-carousel-hint { color: #4d626a; font-size: .875rem; }
+.client-carousel-playback {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 10px;
+  border: 1px solid #10252f26; border-radius: 8px; color: #10252f; background: #fff; cursor: pointer;
+}
+.client-carousel-playback:hover { border-color: var(--brand-gold-ink); }
+.relationship-rows .client-carousel-row { grid-template-columns: 44px minmax(0,1fr) 44px; }
+.relationship-rows .client-carousel-arrow { width: 44px; height: 44px; }
+
+.globe-controls-label { align-self: center; font-size: .8rem; }
+.project-destinations {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-block: 0 clamp(12px, 2vw, 24px);
+}
+.project-destinations a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 11px;
+  border: 1px solid #10252f26;
+  border-radius: 8px;
+  background: #ffffff85;
+  color: #10252f;
+  font-weight: 650;
+  font-size: .875rem;
+}
+.project-destinations a:hover { background: #fff; border-color: var(--brand-gold-ink); }
+.project-map-link { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; }

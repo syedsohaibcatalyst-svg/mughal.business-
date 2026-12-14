@@ -1,0 +1,5 @@
+{
+  "mobile": "(max-width: 760px)",
+  "drawer": "(max-width: 1180px)",
+  "desktop": "(min-width: 1181px)"
+}

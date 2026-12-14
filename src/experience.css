@@ -191,7 +191,15 @@ html[dir=rtl] .home-hero.hero-refined::after { background: linear-gradient(270de
 html[dir=rtl] .home-hero.hero-refined h1 { letter-spacing: 0; line-height: 1.5; }
 html[dir=rtl] .contact-link { direction: ltr; }
 @media(min-width:1700px) { :root { --page-gutter: max(8%,calc((100% - 1450px)/2)); } }
-@media(max-width:1180px) {
+
+@media not all and (--site-mobile) {
+  .home-page { --page-gutter: clamp(24px, 2.5vw, 48px); }
+  .home-page .navbar.glass {
+    width: calc(100% - var(--page-gutter) - var(--page-gutter));
+    max-width: none;
+  }
+}
+@media(--site-drawer) {
   .navbar { max-width: 840px; }
   .navbar.menu-open .nav-panel { animation: dropdown-in .25s var(--ease-out); }
   .navbar .is-compact-selector .liquid-select-popup { transform-origin: bottom right; }
@@ -356,13 +364,13 @@ html[dir=rtl] .contact-link { direction: ltr; }
 .project-detail-dialog::backdrop { background: #091a20b3; backdrop-filter: blur(6px); }
 .project-detail-dialog[open] { animation: project-dialog-in .28s var(--ease-out); }
 @keyframes project-dialog-in { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
-.project-dialog-close { position: sticky; z-index: 4; top: 12px; float: inline-end; display: grid; place-items: center; width: 42px; height: 42px; margin: 12px 12px -54px 0; border: 1px solid #ffffff70; border-radius: 50%; color: var(--brand-ink); background: #f5f4efdc; backdrop-filter: blur(14px); cursor: pointer; }
+.project-dialog-close { position: sticky; z-index: 4; top: 12px; float: inline-end; display: grid; place-items: center; width: 44px; height: 44px; margin-block: 12px -56px; margin-inline-end: 12px; border: 1px solid #ffffff70; border-radius: 50%; color: var(--brand-ink); background: #f5f4efdc; backdrop-filter: blur(14px); cursor: pointer; }
 .project-detail-layout { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(320px,.9fr); gap: clamp(24px,4vw,48px); padding: clamp(24px,4vw,48px); }
 .project-detail-gallery { min-width: 0; }
-.project-detail-image { display: grid; place-items: center; height: clamp(320px,56vh,600px); overflow: hidden; border-radius: 18px; background: #203842; }
+.project-detail-image { display: grid; place-items: center; height: clamp(320px,56vh,600px); overflow: hidden; border-radius: var(--project-media-radius); background: #203842; }
 .project-detail-image img { width: 100%; height: 100%; object-fit: contain; }
 .project-gallery-controls { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 12px; color: #53656a; font-size: 13px; }
-.project-gallery-controls button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #14252a20; border-radius: 50%; color: inherit; background: #ffffffa8; cursor: pointer; }
+.project-gallery-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #14252a20; border-radius: 50%; color: inherit; background: #ffffffa8; cursor: pointer; }
 .project-gallery-controls span { direction: ltr; unicode-bidi: isolate; }
 .project-detail-thumbs { display: flex; gap: 10px; overflow: auto; padding: 0 0 4px; }
 .project-detail-thumbs button { flex: 0 0 92px; height: 68px; overflow: hidden; padding: 0; border: 2px solid transparent; border-radius: 10px; background: #fff; cursor: pointer; }
@@ -370,32 +378,32 @@ html[dir=rtl] .contact-link { direction: ltr; }
 .project-detail-thumbs img { width: 100%; height: 100%; object-fit: cover; }
 .project-detail-copy { align-self: center; min-width: 0; padding-block: 10px; }
 .project-detail-kicker { color: var(--brand-gold-ink); font-size: 11px; font-weight: 700; letter-spacing: .13em; }
-.project-detail-copy h2,.islamabad-detail h2 { margin: 12px 0; font-size: clamp(30px,4vw,48px); line-height: 1.12; letter-spacing: -.025em; }
+.project-detail-copy h2 { margin: 12px 0; font-size: clamp(30px,4vw,48px); line-height: 1.12; letter-spacing: -.025em; }
 .project-detail-partner { color: #4d636a; font-size: 14px; }
-.project-detail-note { margin-block: 18px; padding: 14px 16px; border-inline-start: 3px solid var(--brand-gold); border-radius: 0 10px 10px 0; color: #4e5f64; background: #fff8e5; font-size: 13px; line-height: 1.65; }
-.project-brochure-link { display: inline-flex; align-items: center; gap: 9px; margin-block: 2px 20px; color: #203842; font-size: 14px; font-weight: 650; text-decoration: underline; text-decoration-color: #f2b705; text-underline-offset: 4px; }
 .project-detail-videos h3,.project-detail-wa h3 { margin: 0 0 10px; font-size: 14px; }
-.project-detail-videos>div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
-.project-detail-videos video { width: 100%; aspect-ratio: 16/10; border-radius: 10px; background: #10252f; object-fit: cover; }
+.project-detail-videos>div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.project-detail-videos video { display: block; width: 100%; aspect-ratio: 4/5; border-radius: var(--project-media-radius); background: #10252f; object-fit: contain; }
+.partner-photo,.project-detail-videos figure { margin: 0; }
+.partner-photo figcaption,.project-detail-videos figcaption { padding: var(--project-caption-padding); font-size: var(--project-caption-size); }
+.project-detail-copy { padding: var(--project-media-padding); }
 .project-detail-wa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
 .project-detail-wa h3 { flex-basis: 100%; }
 .project-detail-wa a { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 8px 12px; border: 1px solid #18a66a50; border-radius: 12px; color: #0d6c46; background: #14a86a0d; font-size: 13px; font-weight: 650; text-decoration: none; }
 .project-detail-wa a:hover { background: #14a86a1c; }
-.islamabad-detail { padding: clamp(36px,7vw,88px); background: radial-gradient(ellipse at 85% 10%,#f2b70522,transparent 45%),#f5f4ef; }
-.islamabad-detail>p { max-width: 44ch; color: #52666b; line-height: 1.7; }
+.islamabad-opportunity .islamabad-enquiry { display: flex; align-items: center; gap: 6px; margin-block-start: 5px; color: var(--brand-gold-light); font-weight: 650; }
 .whatsapp-dock { position: fixed; z-index: 80; inset-inline-end: clamp(16px,3vw,32px); bottom: max(18px,env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .whatsapp-dock>button { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 18px; border: 1px solid #ffffff90; border-radius: 999px; color: #fff; background: #128c5e; box-shadow: 0 10px 28px #071b1c30; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; transition: transform .25s var(--ease-out),background .2s,box-shadow .25s; }
 .whatsapp-dock>button:hover { transform: translateY(-2px); background: #0e774f; box-shadow: 0 14px 34px #071b1c40; }
 .whatsapp-dock-panel { display: grid; min-width: 210px; padding: 8px; border: 1px solid #ffffff8a; border-radius: 18px; background: #f5f4efef; box-shadow: 0 12px 34px #071b1c28; backdrop-filter: blur(18px) saturate(145%); }
 .whatsapp-dock-panel a { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 8px 10px; border-radius: 12px; color: #145a42; font-size: 14px; font-weight: 650; text-decoration: none; }
 .whatsapp-dock-panel a:hover,.whatsapp-dock-panel a:focus-visible { background: #12a66e14; }
-@media(max-width:700px) {
+@media(--site-mobile) {
   .project-detail-dialog { width: calc(100vw - 18px); max-height: 92dvh; border-radius: 18px; }
   .project-detail-layout { grid-template-columns: 1fr; gap: 22px; padding: 18px; }
   .project-detail-image { height: min(46vh,420px); }
   .project-detail-copy { padding: 0 2px 12px; }
   .project-detail-videos>div { grid-template-columns: 1fr; }
-  .project-detail-videos video { aspect-ratio: 16/9; }
+  .project-detail-videos video { aspect-ratio: 1 / 1; }
   .portfolio-grid .opportunity-card { grid-column: auto; min-height: 380px; }
   .whatsapp-dock { inset-inline-end: 14px; bottom: max(14px,env(safe-area-inset-bottom)); }
   .whatsapp-dock>button { min-height: 48px; padding-inline: 14px; }

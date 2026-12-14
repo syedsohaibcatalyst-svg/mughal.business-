@@ -1,7 +1,7 @@
 .mobile-only { display: none; }
 .hero-contact-dock,.desktop-client-carousel,.desktop-language,.desktop-copy { display: contents; }
 
-@media (max-width: 760px) {
+@media (--site-mobile) {
   :root { --page-gutter: clamp(16px,4.5vw,20px); --section-space: 36px; }
   html { scroll-padding-top: calc(76px + env(safe-area-inset-top)); }
   main > section:is(.section,.home-owner,.contact-section) { --section-space: clamp(30px,8vw,42px); }
@@ -150,13 +150,12 @@
   #contact .contact-buttons a:is([href^="mailto"],[href^="https://wa.me/"]) { grid-column: 1/-1; }
   #contact .contact-buttons .contact-icon { width: 24px; height: 24px; flex-basis: 24px; }
   #contact .contact-buttons .contact-icon svg { width: 15px; height: 15px; }
-  .whatsapp-dock { position: static; align-items: flex-end; padding: 6px var(--page-gutter) max(8px,env(safe-area-inset-bottom)); background: #0b1f29; }
   footer { padding: 20px var(--page-gutter) 12px; row-gap: 4px; }
   footer>p,.footer-links { margin-inline: 0; }
   footer>small { padding-inline-end: 0; }
 }
 
-@media (max-width:760px) and (prefers-reduced-transparency:reduce) {
+@media (--site-mobile) and (prefers-reduced-transparency:reduce) {
   .navbar.glass[data-tone=dark] { background-color: #14252a; }
   .navbar.glass[data-tone=light] { background-color: var(--brand-stone); }
 }

@@ -1,0 +1,7 @@
+{
+  "/": { "source": "home", "section": null, "active": "home", "title": "Home", "description": "AL Mughal Associates provides construction, civil works and development services across Pakistan." },
+  "/company": { "source": "profile", "section": null, "active": "company", "title": "Company Profile", "description": "Meet AL Mughal Associates and explore its leadership, experience and project relationships." },
+  "/services": { "source": "profile", "section": "services", "active": "services", "title": "Services", "description": "Explore construction, civil works, fabrication and specialist services from AL Mughal Associates." },
+  "/projects": { "source": "profile", "section": "projects", "active": "projects", "title": "Projects", "description": "Browse the AL Mughal Associates construction portfolio, site work and Türkiye opportunities." },
+  "/contact": { "source": "profile", "section": "contact", "active": "contact", "title": "Contact", "description": "Contact AL Mughal Associates by phone, email or WhatsApp to discuss your project." }
+}

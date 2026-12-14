@@ -124,13 +124,14 @@ export default function ProjectGlobe({ language }: { language: 'en' | 'ur' | 'tr
     return () => query.removeEventListener('change', update);
   }, []);
   const labels = { en: ['Pakistan', 'Türkiye'], ur: ['پاکستان', 'ترکیہ'], tr: ['Pakistan', 'Türkiye'] }[language];
+  const mapLabel = { en: 'Globe view', ur: 'نقشے کا منظر', tr: 'Küre görünümü' }[language];
   return <>
     <div className="globe-view" aria-hidden="true">
       <GlobeFallback><Canvas frameloop="demand" dpr={[1, 1.25]} camera={{ fov: 40, position: targets[0].toArray() }}>
         <World view={view} reduced={reduced} />
       </Canvas></GlobeFallback>
     </div>
-    <div className="globe-cities">{labels.map((label, i) => <button key={label} type="button" aria-pressed={view === i+1}
+    <div className="globe-cities" role="group" aria-label={mapLabel}><span className="globe-controls-label">{mapLabel}</span>{labels.map((label, i) => <button key={label} type="button" aria-pressed={view === i+1}
       onClick={() => setView(view === i+1 ? 0 : i+1)}>{label}</button>)}</div>
   </>;
 }

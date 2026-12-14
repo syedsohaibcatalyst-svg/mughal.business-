@@ -16,6 +16,7 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 import { PROJECTS, CONFIG as DEFAULT_CONFIG, INTERACT as DEFAULT_INTERACT, LENS, FOCUS, ENTRY } from "./config";
 import { clamp, createScrollState } from "./scroll-state";
+import siteMedia from "../../site-breakpoints.json";
 
 export function createCarousel(mount, callbacks = {}) {
   const {
@@ -27,15 +28,17 @@ export function createCarousel(mount, callbacks = {}) {
     onFirstFrame = () => {},
     onError = () => {},
     embedded = false,
+    initialIndex = 0,
   } = callbacks;
 
   let W = mount.clientWidth;
   let H = mount.clientHeight;
-  const compact = W < 760;
+  const mobileViewport = matchMedia(siteMedia.mobile);
+  const compact = mobileViewport.matches;
   const animateEntry = ENTRY.enabled && !embedded;
   const panelHeight = () => embedded
-    ? Math.min(H * (W < 760 ? .59 : .62), W * .65)
-    : Math.min(H * (W < 760 ? .50 : .57), W * .58);
+    ? Math.min(H * (mobileViewport.matches ? .59 : .62), W * .65)
+    : Math.min(H * (mobileViewport.matches ? .50 : .57), W * .58);
   const CONFIG = { ...DEFAULT_CONFIG, PANEL_H: panelHeight() };
   const INTERACT = { ...DEFAULT_INTERACT };
   const motion = createScrollState();
@@ -93,17 +96,17 @@ export function createCarousel(mount, callbacks = {}) {
       // and re-center the row while the user hasn't scrolled yet
       recomputeTotal();
       if (!userInteracted) {
-        scroll = centerForIndex(0);
+        scroll = centerForIndex(initialIndex);
         target = scroll;
       }
-    }, undefined, () => { if (!destroyed && index === 0) onError(); });
+    }, undefined, () => { if (!destroyed && index === centerIndex(target)) onError(); });
     return s;
   });
 
   // width of one slot: height is fixed (PANEL_H), so width = aspect * PANEL_H + gap
   function slotWidth(srcIndex) {
     const width = sources[srcIndex].aspect * CONFIG.PANEL_H;
-    return (embedded ? Math.min(width, W * (W < 760 ? .82 : .91)) : width) + CONFIG.GAP;
+    return (embedded ? Math.min(width, W * (mobileViewport.matches ? .82 : .91)) : width) + CONFIG.GAP;
   }
 
   // cumulative x of each source's slot, and the total loop width
@@ -185,7 +188,8 @@ export function createCarousel(mount, callbacks = {}) {
   }
 
   // ---- scroll state ----
-  let scroll = centerForIndex(0); // current (image 01 centered)
+  let scroll = centerForIndex(initialIndex);
+  let manualSelection = false;
   let target = scroll; // desired
   let userInteracted = false; // true once the user scrolls (stops auto-recenter)
   let velocity = 0; // flick momentum after a drag release
@@ -517,7 +521,7 @@ export function createCarousel(mount, callbacks = {}) {
         p.bound = true;
       }
 
-      let y = embedded && W < 760 ? H * .145 : 0;
+      let y = embedded && mobileViewport.matches ? H * .145 : 0;
 
       // focus: the focused panel grows and stays put, others slide down
       const isFocused = focusState.active && focusState.poolIdx === poolIdx;
@@ -758,6 +762,7 @@ export function createCarousel(mount, callbacks = {}) {
     if (embedded && Math.abs(e.deltaX) <= Math.abs(e.deltaY) && !e.shiftKey) return;
     e.preventDefault();
     if (inputLocked()) return;
+    manualSelection = false;
     userInteracted = true;
     pendingFocus = null; // manual scroll cancels a click-to-center in flight
     const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -773,6 +778,7 @@ export function createCarousel(mount, callbacks = {}) {
     if (!INTERACT.drag || inputLocked()) return;
     if (dragging) return; // a second finger never hijacks a live drag
     if (e.button !== 0 && e.pointerType === "mouse") return; // left button only
+    manualSelection = false;
     dragging = true;
     dragPointerId = e.pointerId;
     dragPointerType = e.pointerType || "mouse";
@@ -1201,7 +1207,7 @@ export function createCarousel(mount, callbacks = {}) {
     scroll += (target - scroll) * follow;
 
     // tell the host which image is centered (overlay text)
-    const ci = centerIndex(scroll);
+    const ci = centerIndex(manualSelection ? target : scroll);
     if (ci !== lastCenter) {
       lastCenter = ci;
       onActiveChange(ci);
@@ -1258,7 +1264,7 @@ export function createCarousel(mount, callbacks = {}) {
     renderer.render(scene, camera);
     renderer.setRenderTarget(null);
     renderer.render(lensScene, lensCam);
-    if (firstFrame && sources[0].tex) {
+    if (firstFrame && sources[centerIndex(scroll)].tex && centerIndex(scroll) === ci) {
       firstFrame = false;
       onFirstFrame();
       if (embedded) onEntryDone(true);
@@ -1273,7 +1279,7 @@ export function createCarousel(mount, callbacks = {}) {
   // ---- resize / teardown ----
   function onResize() {
     if (W === mount.clientWidth && H === mount.clientHeight) return;
-    const current = nearestIndex(scroll);
+    const current = nearestIndex(manualSelection ? target : scroll);
     W = mount.clientWidth;
     H = mount.clientHeight;
     CONFIG.PANEL_H = panelHeight();
@@ -1332,18 +1338,23 @@ export function createCarousel(mount, callbacks = {}) {
     },
     advanceFromPage(delta) {
       if (inputLocked() || dragging || pendingFocus) return;
+      manualSelection = false;
       target += delta * 0.85;
       userInteracted = true;
       lastInput = performance.now();
       snapped = false;
     },
-    step(direction) {
-      if (inputLocked()) return;
+    step(direction, immediate = false) {
+      if (focusState.active) return;
       userInteracted = true;
+      manualSelection = true;
       velocity = 0;
       pendingFocus = null;
       target = centerForIndex(nearestIndex(target) + direction);
+      if (immediate) scroll = target;
       snapped = true;
+      lastCenter = centerIndex(target);
+      onActiveChange(lastCenter);
     },
     openFocus,
     closeFocus,

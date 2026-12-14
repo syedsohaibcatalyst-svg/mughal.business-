@@ -46,7 +46,7 @@
 .navbar[data-tone=light] .nav-links a::after { background: var(--brand-gold-ink); }
 .navbar .menu-toggle { flex-shrink: 0; }
 
-@media(max-width:1180px) {
+@media(--site-drawer) {
   .navbar { width: min(760px,calc(100% - 32px)); min-height: 76px; padding: 10px 16px; gap: 16px; justify-content: space-between; }
   .navbar.is-compact { min-height: 68px; padding-block: 8px; }
   .navbar .brand { font-size: 14px; }
@@ -74,7 +74,7 @@
     inset-inline-end: 0; width: 175px; min-width: 175px; margin-top: 0;
   }
 }
-@media(max-width:700px) {
+@media(--site-mobile) {
   .navbar { width: calc(100% - 24px); padding-inline: 14px; }
   .navbar .brand { font-size: 13px; letter-spacing: .4px; gap: 10px; }
   .navbar .brand img { width: 46px; height: 46px; }
