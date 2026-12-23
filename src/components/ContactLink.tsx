@@ -10,7 +10,6 @@ export const whatsappContacts = [
   { number: '03332139559', href: 'https://wa.me/923332139559' },
 ];
 
-export const quoteLabels = { en: 'Request a Quote', ur: 'قیمت کا تخمینہ طلب کریں', tr: 'Teklif İsteyin' };
 export const enquiryInstructions = {
   en: 'Share your project type, site location and scope of work so we can discuss your quote.',
   ur: 'اپنے منصوبے کی نوعیت، مقام اور کام کی تفصیل بتائیں تاکہ ہم تخمینے پر بات کر سکیں۔',
@@ -23,29 +22,18 @@ export function contactActionLabel(language: Language, action: 'phone' | 'whatsa
   return `${verb} ${number}`;
 }
 
-export function QuoteEnquiry({ language }: { language: 'en' | 'ur' | 'tr' }) {
+export function WhatsAppChoices({ language }: { language: Language }) {
   const message = {
     en: 'Hello, I’d like a quote for a construction project.\nProject type: \nSite location: \nScope of work: \nPreferred timeline: ',
     ur: 'السلام علیکم، مجھے ایک تعمیراتی منصوبے کے لیے تخمینہ درکار ہے۔\nمنصوبے کی نوعیت: \nمقام: \nکام کی تفصیلات: \nمطلوبہ مدت: ',
     tr: 'Merhaba, bir inşaat projesi için teklif almak istiyorum.\nProje türü: \nKonum: \nİş kapsamı: \nTercih edilen süre: ',
   }[language];
-  return <section id="quote" className="quote-enquiry" aria-labelledby="quote-title">
-    <h2 id="quote-title">{quoteLabels[language]}</h2>
-    <p>{{ en: 'Choose a WhatsApp number to open a message ready for your project details.', ur: 'اپنے منصوبے کی تفصیلات لکھنے کے لیے کوئی واٹس ایپ نمبر منتخب کریں۔', tr: 'Proje bilgilerinizi yazmak için bir WhatsApp numarası seçin.' }[language]}</p>
-    <div className="quote-enquiry-links">
-      {whatsappContacts.map(({ number, href }) => <ContactLink key={number} href={`${href}?text=${encodeURIComponent(message)}`}
-        language={language} target="_blank" rel="noreferrer">{number}</ContactLink>)}
-    </div>
-  </section>;
-}
-
-export function WhatsAppChoices({ language }: { language: 'en' | 'ur' | 'tr' }) {
   const label = { en: 'WhatsApp contacts', ur: 'واٹس ایپ رابطے', tr: 'WhatsApp iletişim' }[language];
   return <details className="contact-whatsapp">
     <summary aria-label={label}><MessageCircle size={18} aria-hidden="true" />WhatsApp</summary>
     <div className="contact-whatsapp-numbers">
       {whatsappContacts.map(({ number, href }) =>
-        <ContactLink key={number} href={href} language={language} target="_blank" rel="noreferrer">{number}</ContactLink>)}
+        <ContactLink key={number} href={`${href}?text=${encodeURIComponent(message)}`} language={language} target="_blank" rel="noreferrer">{number}</ContactLink>)}
     </div>
   </details>;
 }

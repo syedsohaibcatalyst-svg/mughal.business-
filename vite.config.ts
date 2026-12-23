@@ -9,10 +9,10 @@ const localRoutes: Connect.NextHandleFunction = (request, response, next) => {
   const url = new URL((request as { url?: string }).url || '/', 'http://localhost');
   const path = url.pathname.replace(/\/$/, '') || '/';
   const clean = path.replace(/\.html$/, '');
-  const target = clean === '/turkiye' ? '/projects' : clean === '/profile' ? '/company'
+  const target = clean === '/company' ? '/profile'
     : clean === '/index' ? '/' : clean !== path && Object.hasOwn(routes, clean) ? clean : null;
   if (!target) return next();
-  response.writeHead(308, { Location: `${target}${url.search}${clean === '/turkiye' ? '#turkiye' : ''}` });
+  response.writeHead(308, { Location: `${target}${url.search}` });
   response.end();
 };
 

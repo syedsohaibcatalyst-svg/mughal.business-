@@ -1,0 +1,54 @@
+body.profile-page, .profile-page main, .profile-page #relationships {
+  background: #10252f;
+  color: #f4f6f7;
+}
+.profile-page main :is(.section,.profile-statement,.profile-closing,.contact-section) {
+  background: radial-gradient(ellipse at 14% 0%,#27414c,transparent 66%), #10252f;
+  color: #f5f7fa;
+}
+.profile-page main :is(.section-heading,.copy,.leader-photo-caption,.relationships-header,.relationship-rows,.project-index,.featured-project-detail,.site-work,.statement-inner,.closing-inner) :is(h1,h2,h3,p,blockquote,figcaption,b,strong),
+.profile-page main :is(.client-carousel-hint,.featured-project-back,.property-gallery-button,.property-media-note,.property-amenities summary) { color: #e2ebee; }
+.profile-page main :is(.section-heading small,.section-heading h2 span,.copy h3,.leader-photo-caption span,.featured-project-detail small,.company-preview-all,.property-price) { color: #ffda70; }
+.profile-page .company-section-nav {
+  position: static; background: #10252f; color: white; border-color: #ffffff30;
+}
+.profile-page .company-section-nav a[aria-current] { border-color: transparent; font-weight: inherit; }
+.profile-page main :is(.project-index-links a,.project-destinations a,.client-carousel-playback,.turkiye-listings article,.property-features li,.property-layout,.property-photo,.client-feature,.client-feature h4) {
+  background: #1c3945; color: #f4f6f7; border-color: #ffffff38;
+}
+.profile-page main :is(.project-index-links,.project-destinations) a:hover { border-color: #ffca45; background:#2b4a57; }
+.profile-page .turkiye-listings dl { border-color: #ffffff38; }
+.profile-page .turkiye-page .turkiye-hero>div { padding-block-start: max(112px, 10svh); }
+.profile-page .turkiye-hero h1 { overflow-wrap: anywhere; }
+.profile-page .turkiye-map { display: block; margin-inline: var(--turkiye-gutter); }
+.profile-page .islamabad-panel { margin-block-start: 24px; }
+.profile-page .islamabad-panel .islamabad-opportunity { display: block; min-height: 240px; width: 100%; }
+.company-page .leader-photo-stack { display: block; }
+.company-page .profile-portfolio { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:16px; }
+.company-page .profile-portfolio .portfolio-card img { object-fit:cover; }
+.company-page .profile-portfolio .portfolio-card a { display:block; position:relative; inset:auto; }
+.company-page .profile-portfolio .portfolio-card a::after { display:none; }
+.company-page .profile-portfolio .portfolio-overlay { color: white; }
+@media (--site-mobile) {
+  .company-page .profile-portfolio { grid-auto-flow: row; grid-auto-columns:auto; margin-inline:0; padding:0; }
+  .navbar .menu-toggle { margin-inline-start:auto; }
+}
+.profile-page .profile-album { margin-block-start:16px; border-top:1px solid #ffffff30; }
+.profile-album summary { display:flex; align-items:center; gap:12px; min-height:56px; cursor:pointer; list-style:none; font-weight:600; }
+.profile-album summary::-webkit-details-marker { display:none; }
+.profile-album summary span { margin-inline-start:auto; color:#bcd0da; font-size:.875rem; }
+.profile-album summary::after { content:'+'; color:#ffda70; font-size:22px; }
+.profile-album[open] summary::after { content:'−'; }
+.profile-album .site-work-photos { grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); }
+.profile-album .site-work-photos img { object-fit:contain; }
+.profile-page .site-work-photos button,.profile-page .project-media-videos :is(details,summary) {background:#1c3945; color:white;}
+.profile-page .gallery-embedded.gallery[data-renderer="photo"] .gallery-fallback img { padding: 0 0 120px; object-fit:cover; }
+.profile-page .company-section-nav { flex-wrap:wrap; }
+.profile-page .company-page .story-image-wrap,.profile-page .company-page .leader-photo {box-shadow: 0 10px 26px #0003;}
+@media (--site-desktop) {
+  .hero.home-hero.hero-refined #home-hero-title { font-size:clamp(48px,4.8vw,76px); }
+}
+.profile-approach { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:16px; margin-block-start:32px; }
+.profile-approach article { border:1px solid #ffffff24; border-radius:14px; padding:clamp(16px,2vw,26px); background:#ffffff09; }
+.profile-approach h3 { color:#ffda70; margin:0 0 10px; font-size:1.25rem; }
+.profile-approach p { color:#e2ebee; line-height:1.65; }

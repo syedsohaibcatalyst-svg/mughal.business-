@@ -1,3 +1,4 @@
+import { ProfileAlbum } from './components/ProfileAlbums';
 import { Fragment, StrictMode, createElement, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ImmersiveProjects } from './components/ImmersiveProjects';
 import type { ReactNode } from 'react';
@@ -9,7 +10,7 @@ import routes from './content/routes.json';
 import siteMedia from './site-breakpoints.json';
 import urduData from './content/urdu.json';
 import turkishData from './content/turkish.json';
-import { BentoGrid, GlassCard, SpotlightCard } from './components/vendor';
+import { GlassCard, SpotlightCard } from './components/vendor';
 import { GlassLayer, LiquidCard, LiquidGlassProvider, LiquidLink, LiquidSelect } from './components/liquid/LiquidGlass';
 import { liquidProps } from './components/liquid/material';
 import { HomeHero } from './components/HomeHero';
@@ -23,10 +24,11 @@ import './experience.css';
 import './immersive.css';
 import './mobile.css';
 import './standalone-pages.css';
-import { ContactLink, enquiryInstructions, HeroContactDock, QuoteEnquiry, quoteLabels, WhatsAppChoices, whatsappContacts } from './components/ContactLink';
+import { ContactLink, enquiryInstructions, HeroContactDock, WhatsAppChoices, whatsappContacts } from './components/ContactLink';
 import { CompanyNavigation, RelationshipNavigation, relationshipSections } from './components/CompanyNavigation';
 import './site-navigation.css';
 import './content-presentation.css';
+import './profile-theme.css';
 import { useVisualMotion } from './components/useVisualMotion';
 import { useHeroCamera } from './components/useHeroCamera';
 import { ClientCarousel } from './components/ClientCarousel';
@@ -47,7 +49,12 @@ const clientProjectLogos: Record<string, string> = {
   'images/client-agp.jpg': '/images/client-agp-logo.png',
   'images/client-adamjee.jpg': '/images/client-adamjee-house-logo.png',
 };
-const routePath = window.location.pathname.replace(/\/$/, '') || '/';
+// Preserve bookmarks to the former combined portfolio.
+if (/^\/projects(?:\.html)?\/?$/.test(location.pathname) &&
+    /^#(?:turkiye(?:-.*)?|ready-to-move|under-construction|farmhouses|eyupsultan-.*|esenyurt-.*)$/.test(location.hash)) {
+  history.replaceState(history.state, '', '/turkiye' + location.search + location.hash);
+}
+const routePath = window.location.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
 const route = routes[routePath as keyof typeof routes] || routes['/'];
 const isProfile = route.source === 'profile';
 const page = isProfile ? pages.profile : pages.home;
@@ -55,7 +62,7 @@ const projectsOnly = route.section === 'projects';
 const requestedProject = new URLSearchParams(window.location.search).get('project');
 const selectedProject = projectsOnly ? projectCatalog.find(project => project.slug === requestedProject) : undefined;
 const servicesOnly = route.section === 'services';
-const siteLinks = [['/', 'Home'], ['/company', 'Company'], ['/services', 'Services'], ['/projects', 'Projects'], ['/contact', 'Contact']] as const;
+const siteLinks = [['/', 'Home'], ['/profile', 'Profile'], ['/services', 'Services'], ['/projects', 'Projects'], ['/turkiye', 'Türkiye'], ['/contact', 'Contact']] as const;
 const serviceGroups = [
   { id: 'building-development', label: { en: 'Building & Development', ur: 'عمارتیں اور ترقیاتی کام', tr: 'Bina ve Geliştirme' }, titles: ['High-Rise Buildings', 'Factory Construction', 'Building Restoration', 'Development Work'] },
   { id: 'civil-public-spaces', label: { en: 'Civil Works & Public Spaces', ur: 'سول ورکس اور عوامی مقامات', tr: 'Altyapı ve Kamusal Alanlar' }, titles: ['Bridge Work', 'Road & Civil Works', 'Parks & Playgrounds', 'Paver Work', 'Landscape Work'] },
@@ -87,11 +94,11 @@ function publicHref(href: string, profileContext = isProfile) {
   if (legacy) {
     const target = legacy[1];
     return target === 'services' ? '/services' : target === 'projects' ? '/projects'
-      : target === 'contact' ? '/contact' : target ? `/company#${target}` : '/company';
+      : target === 'contact' ? '/contact' : target ? `/profile#${target}` : '/profile';
   }
   if (profileContext && href.startsWith('#')) {
     const target = href.slice(1);
-    if (target === 'company' && routePath !== '/company') return '/company';
+    if (target === 'company' && routePath !== '/profile') return '/profile';
     if (target === 'services' || target === 'projects' || target === 'contact') return `/${target}`;
   }
   return href;
@@ -103,6 +110,9 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
   else setTimeout(registerWorker, 1200);
 }
 const translate = (text: string, language: Language) => {
+  if (text === 'Profile') return { en: 'Profile', ur: 'پروفائل', tr: 'Profil' }[language];
+  if (text === 'Türkiye') return language === 'ur' ? 'ترکیہ' : text;
+  if (text === 'Türkiye Projects') return { en: text, ur: 'ترکیہ کے منصوبے', tr: 'Türkiye Projeleri' }[language];
   const key = text.replace(/\s+/g, ' ').trim();
   const translated = language === 'ur' ? urdu[key] : language === 'tr' ? turkish[key] : undefined;
   return translated ? text.replace(/\S[\s\S]*\S|\S/, translated) : text;
@@ -224,6 +234,8 @@ function Content({ node, language, navigation = false, serviceIcon, quoted = fal
     return createElement(ContactLink, { ...props, language }, label ?? node.children.map((child, index) => <Content key={index} node={child} language={language} />));
   }
   const children = node.children.map((child, index) => <Content key={index} node={child} language={language} navigation={navigation || node.tag === 'nav'} serviceIcon={cardIcon} quoted={quoted || node.attrs.id === 'leadership'} />);
+  if (node.tag === 'main' && !isProfile) return <main {...props}><HomeHero language={language} /></main>;
+  if (node.tag === 'main' && route.section === 'turkiye') return <main {...props}><TurkiyeProperties language={language} /></main>;
   if (node.tag === 'main' && selectedProject) return <main {...props}>
     <section id="project-detail" className="section featured-project-detail" aria-labelledby="featured-project-title">
       <a className="featured-project-back" href={`/projects?slide=${selectedProject.slug}#pakistan-projects`}>← {{ en: 'Back to portfolio', ur: 'پورٹ فولیو پر واپس جائیں', tr: 'Portföye dönün' }[language]}</a>
@@ -237,31 +249,22 @@ function Content({ node, language, navigation = false, serviceIcon, quoted = fal
       </div>
     </section>
   </main>;
-  if (!isProfile && classes.includes('service-grid')) return <>
-    <a className="home-service-proof" href={featuredProjectHref('perfect-foods')}>
-      <img src="/images/client-perfect-foods-logo.webp" alt="" width="80" height="44" loading="lazy" />
-      <span><strong>{perfectFoodsProjectCopy.title[language]}</strong><span>{perfectFoodsProjectCopy.description[language]}</span></span>
-      <span aria-hidden="true">↗</span>
-    </a>
-    <div {...props}>{children}</div>
-  </>;
-  if (routePath === '/company' && (node.attrs.id === 'services' || node.attrs.id === 'projects')) {
-    const services = node.attrs.id === 'services';
-    return <section {...props} className="section company-preview">
-      <h2>{services ? capabilitiesHeading[language] : { en: 'Selected Projects', ur: 'منتخب منصوبے', tr: 'Seçili Projeler' }[language]}</h2>
-      {services ? <ul className="project-index-links">
-        {serviceGroups.map(group => <li key={group.id}><a href={`/services#${group.id}`}>{group.label[language]} <span aria-hidden="true">↗</span></a></li>)}
-      </ul> : <ProjectIndex language={language} compact />}
-      <a className="company-preview-all" href={services ? '/services' : '/projects#all-projects'}>{services
-        ? { en: 'View All Services', ur: 'تمام خدمات دیکھیں', tr: 'Tüm Hizmetleri Görün' }[language]
-        : { en: 'View Full Portfolio', ur: 'مکمل پورٹ فولیو دیکھیں', tr: 'Portföyün Tamamını Görün' }[language]} <span aria-hidden="true">↗</span></a>
+  if (routePath === '/profile' && node.tag === 'section') {
+    const id = node.attrs.id;
+    if (id === 'clients' || id === 'partners' || id === 'architects')
+      return <section {...props}>{children}<ProfileAlbum album={id} language={language} /></section>;
+    if (id === 'projects') return <section {...props}>{children}
+      <ProfileAlbum album="buildings" language={language} />
+      <ProfileAlbum album="infrastructure" language={language} />
+      <ProfileAlbum album="installations" language={language} />
     </section>;
   }
-  if (node.tag === 'main' && routePath === '/company') {
+  if (node.tag === 'main' && routePath === '/profile') {
     const related = (child: ContentNode) => typeof child !== 'string' && relationshipSections.some(section => section.id === child.attrs.id);
     return <main {...props} className="company-page">
       {node.children.map((child, index) => {
         if (typeof child === 'string') return children[index];
+        if (child.attrs.id === 'contact') return null;
         if (child.attrs.id === 'company') return <Fragment key={index}><CompanyNavigation language={language} />{children[index]}</Fragment>;
         if (child.attrs.id === 'clients') return <section key={index} id="relationships" aria-labelledby="relationships-title">
           <RelationshipNavigation language={language} />
@@ -271,10 +274,6 @@ function Content({ node, language, navigation = false, serviceIcon, quoted = fal
       })}
     </main>;
   }
-  if (node.tag === 'main' && projectsOnly) return <main {...props}>
-    {children}
-    <TurkiyeProperties language={language} />
-  </main>;
   if (servicesOnly && classes.includes('expertise-grid')) {
     const titles = node.children.map(child => {
       const heading = typeof child !== 'string' && child.children.find(item => typeof item !== 'string' && item.tag === 'h3');
@@ -290,13 +289,22 @@ function Content({ node, language, navigation = false, serviceIcon, quoted = fal
         <div {...props}>{children.filter((_, index) => group.titles.includes(titles[index]))}</div>
       </section>)}
       {other.length > 0 && <div {...props}>{other}</div>}
-      <a className="btn red service-enquiry" href="/contact#quote">{quoteLabels[language]}</a>
+      <a className="btn red service-enquiry" href="/contact">{translate('Contact', language)}</a>
     </>;
   }
   if (classes.includes('hero-contact')) return <HeroContactDock language={language}>
     {whatsappContacts.map(({ number }) => <ContactLink key={number} href={`tel:${number}`} language={language}>{number}</ContactLink>)}
     {node.children.map((child, index) => typeof child !== 'string' && child.attrs.href?.startsWith('tel:') ? null : children[index])}
   </HeroContactDock>;
+  if (routePath === '/profile' && classes.includes('profile-story-grid')) return <>
+    <div {...props}>{children}</div>
+    <div className="profile-approach">
+      <article><h3>{{ en: 'Connecting communities', ur: 'آبادیوں کے درمیان رابطہ', tr: 'Toplumları birbirine bağlamak' }[language]}</h3>
+      <p>{{ en: 'Our bridge and infrastructure work connects communities. We focus on durable structures, responsible use of materials and the needs of the people who use them.', ur: 'ہمارے پل اور بنیادی ڈھانچے کے منصوبے آبادیوں کو ملاتے ہیں۔ ہم پائیدار تعمیر، وسائل کے ذمہ دارانہ استعمال اور لوگوں کی ضروریات کو اہمیت دیتے ہیں۔', tr: 'Köprü ve altyapı çalışmalarımız toplumları birbirine bağlar. Dayanıklı yapılara, malzemelerin sorumlu kullanımına ve kullanıcıların ihtiyaçlarına odaklanırız.' }[language]}</p></article>
+      <article><h3>{{ en: 'Experience on site', ur: 'تعمیراتی تجربہ', tr: 'Şantiye deneyimi' }[language]}</h3>
+      <p>{{ en: 'Under Abid Mughal’s leadership, our team draws on lessons from previous builds and relationships with clients and partners to plan each project around its site and purpose.', ur: 'عابد مغل کی قیادت میں ہماری ٹیم ہر منصوبے کی جگہ اور مقصد کے مطابق منصوبہ بندی کرتی ہے۔ اس میں سابقہ تجربے اور کلائنٹس اور شراکت داروں سے حاصل ہونے والی رہنمائی کو شامل کیا جاتا ہے۔', tr: 'Abid Mughal liderliğinde ekibimiz, geçmiş projelerden edindiği deneyim ve iş ortaklarıyla kurduğu ilişkiler sayesinde her işi sahanın koşullarına ve projenin amacına göre planlar.' }[language]}</p></article>
+    </div>
+  </>;
   if (classes.includes('copy')) {
     const paragraphs = node.children.map((child, index) => typeof child !== 'string' && child.tag === 'p' ? index : -1).filter(index => index >= 0);
     if (quoted && paragraphs.length) {
@@ -352,9 +360,6 @@ function Content({ node, language, navigation = false, serviceIcon, quoted = fal
   if (classes.includes('leader-photo')) {
     return <figure className="leader-photo-stack">
       <div {...props}>{children[0]}</div>
-      <img className="leader-office-photo" src="/images/abid-mughal-office.webp" width="840" height="1120"
-        alt={{ en: 'Abid Mughal in his office', ur: 'عابد مغل اپنے دفتر میں', tr: 'Ofisinde Abid Mughal' }[language]}
-        loading="lazy" decoding="async" />
       <figcaption>{children[1]}</figcaption>
     </figure>;
   }
@@ -394,7 +399,7 @@ function Content({ node, language, navigation = false, serviceIcon, quoted = fal
   if (classes.includes('project-card') || classes.includes('portfolio-card')) {
     const photo = node.children.find(child => typeof child !== 'string' && child.tag === 'img');
     const slug = typeof photo === 'object' && featuredProjectSlug(photo.attrs.src || '');
-    if (!isProfile && slug) return <LiquidCard {...props} as="article">
+    if (slug) return <LiquidCard {...props} as="article">
       <a className="featured-card-link" href={featuredProjectHref(slug)}>{children}</a>
     </LiquidCard>;
     if (contentText(node).includes('Perfect Foods Head Office')) {
@@ -429,14 +434,7 @@ function Content({ node, language, navigation = false, serviceIcon, quoted = fal
     </SpotlightCard>;
   }
   if (classes.includes('project-grid') || classes.includes('portfolio-grid')) {
-    if (!isProfile) return <>
-      <BentoGrid className={String(props.className)} tabIndex={0} role="region" aria-label={translate('Projects', language)}>{children}</BentoGrid>
-      <a className="home-international-teaser" href="/projects#turkiye">
-        <strong>{{ en: 'Türkiye Projects', ur: 'ترکیہ کے منصوبے', tr: 'Türkiye Projeleri' }[language]}</strong>
-        <span>{{ en: 'Property listings and partner showcase', ur: 'جائیدادوں کی فہرست اور پارٹنر شوکیس', tr: 'Gayrimenkul ilanları ve iş ortağı tanıtımı' }[language]}</span>
-        <span aria-hidden="true">↗</span>
-      </a>
-    </>;
+    if (!projectsOnly) return <div {...props} className="portfolio-grid profile-portfolio">{children}</div>;
     return <ImmersiveProjects language={language} showGallery={projectsOnly}>
       <ProjectIndex language={language} />
     </ImmersiveProjects>;
@@ -446,7 +444,6 @@ function Content({ node, language, navigation = false, serviceIcon, quoted = fal
       <GlassCard className="contact-band" gradient>
         {children.map((child, index) => index === 0 ? <div key={index}>{child}<p className="contact-enquiry-hint">{enquiryInstructions[language]}</p></div> : child)}
       </GlassCard>
-      {route.section === 'contact' && <QuoteEnquiry language={language} />}
     </section>;
   }
   if (node.tag === 'h1' && /^AL Mughal\s+Associates$/i.test(contentText(node).trim())) {
@@ -527,7 +524,6 @@ function Header({ language, setLanguage }: { language: Language; setLanguage: (l
   return <header ref={ref} {...liquidProps({ role: 'bar', material: 'clear', webgl: false }, { className: `navbar glass liquid-surface ${compact ? 'is-compact' : ''} ${open ? 'menu-open' : ''}` })}>
     <GlassLayer />
     <a className="brand" href="/"><img src="/images/company-mark-trimmed.png" width="108" height="54" alt={translate('AL Mughal Associates logo', language)} /></a>
-    <a className="quote-cta mobile-only mobile-header-quote" href="/contact#quote" onClick={() => setOpen(false)}>{quoteLabels[language]}</a>
     <button ref={buttonRef} className="menu-toggle" aria-label={label} aria-controls="navigation-panel" aria-expanded={open} onClick={() => setOpen(!open)}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <path d={open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} />
@@ -542,7 +538,6 @@ function Header({ language, setLanguage }: { language: Language; setLanguage: (l
           aria-current={routePath === href ? 'page' : undefined}>{translate(label, language)}</a>)}
       </nav>
       <div className="nav-actions">
-        <a className="quote-cta" href="/contact#quote">{quoteLabels[language]}</a>
         <div className="desktop-language"><LiquidSelect label={translate('Choose language', language)} value={language} onChange={setLanguage} compact /></div>
         <div className="mobile-only mobile-languages" role="group" aria-label={translate('Choose language', language)}>
           {(['en', 'ur', 'tr'] as const).map((option, index) => <button type="button" key={option} lang={option} aria-pressed={language === option} onClick={() => setLanguage(option)}>{['English', 'اردو', 'Türkçe'][index]}</button>)}

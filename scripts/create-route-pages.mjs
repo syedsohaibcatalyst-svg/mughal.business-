@@ -12,5 +12,8 @@ await Promise.all(Object.entries(routes).map(([path, route]) => {
   return writeFile(path === '/' ? 'dist/index.html' : `dist${path}.html`, html);
 }));
 
-// Keep the legacy HTML entry available to hosts that normalize file extensions.
-await writeFile('dist/turkiye.html', '<!doctype html><html lang="en"><meta charset="utf-8"><title>Türkiye Projects | AL Mughal Associates</title><meta http-equiv="refresh" content="0;url=/projects#turkiye"><a href="/projects#turkiye">Türkiye Projects</a></html>');
+// A previous permanent redirect sent /profile to /company. Normalize the legacy
+// address before React mounts without another HTTP redirect that could loop.
+const canonical = await readFile('dist/profile.html', 'utf8');
+await writeFile('dist/company.html', canonical.replace('<head>', `<head>
+  <script>history.replaceState(history.state, '', '/profile' + location.search + location.hash)</script>`));

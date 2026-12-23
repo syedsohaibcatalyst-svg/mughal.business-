@@ -1,10 +1,11 @@
+import { profileAlbums } from '../content/profile-media';
 import { useId, useRef, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Expand, Play, X } from 'lucide-react';
 import { farmhousePhotos, eyupsultanPhotos, sitePhotos, siteVideos } from '../content/project-media';
 import './project-media.css';
 
 type Language = 'en' | 'ur' | 'tr';
-const photoSets = { eyupsultan: eyupsultanPhotos, farmhouses: farmhousePhotos, site: sitePhotos };
+const photoSets = { ...profileAlbums, eyupsultan: eyupsultanPhotos, farmhouses: farmhousePhotos, site: sitePhotos };
 
 export function ProjectPhotos({ set, language, coverLabel }: {
   set: keyof typeof photoSets;

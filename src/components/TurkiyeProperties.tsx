@@ -1,3 +1,4 @@
+import { ConnectionMap } from './ImmersiveProjects';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import { apartmentListings } from '../content/turkiye';
 import { contactActionLabel, whatsappContacts } from './ContactLink';
@@ -125,7 +126,7 @@ export function TurkiyeProperties({ language }: { language: Language }) {
     <header className="turkiye-hero">
       <div>
         <p>{t.location}</p>
-        <h2 id="turkiye-title">{t.title}</h2>
+        <h1 id="turkiye-title">{t.title}</h1>
       </div>
       <figure>
         <img src="/projects/turkey/istanbul-tower-model-detail.jpg" alt="" />
@@ -162,6 +163,7 @@ export function TurkiyeProperties({ language }: { language: Language }) {
         <Enquiry label={t.categoryActions[index]} message={t.categoryMessages[index]} language={language} />
       </article>)}</div>
     </section>
+    <ConnectionMap language={language} />
     <section aria-labelledby="turkiye-partner">
       <h3 id="turkiye-partner">{t.partner}</h3>
       <div className="turkiye-showcase">

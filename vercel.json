@@ -1,8 +1,4 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false,
-  "redirects": [
-    { "source": "/turkiye", "destination": "/projects#turkiye", "permanent": true },
-    { "source": "/profile", "destination": "/company", "permanent": true }
-  ]
+  "trailingSlash": false
 }

@@ -51,10 +51,7 @@ export function ProjectOpportunities({ language, partnerOnly = false }: { langua
     {partnerOnly ? <button type="button" className="project-card opportunity-card turkey-opportunity" onClick={open} aria-haspopup="dialog">
       <img src={cover.src} alt={cover.alt[language]} width="1200" height="1600" loading="lazy" decoding="async" />
       <div className="project-info"><span>{t.country}</span><strong>{viewMedia}</strong><p>{t.summary}</p></div>
-    </button> : <a href="/projects#turkiye" className="project-card opportunity-card turkey-opportunity">
-      <img src={cover.src} alt="" width="1200" height="1600" loading="lazy" decoding="async" />
-      <div className="project-info"><span>İstanbul, Türkiye</span><h3>{t.turkey}</h3><p>{{ en: 'Apartments, property enquiries and partner media.', ur: 'اپارٹمنٹس، جائیداد سے متعلق معلومات اور پارٹنر میڈیا۔', tr: 'Daireler, gayrimenkul talepleri ve iş ortağı içerikleri.' }[language]}</p></div>
-    </a>}
+    </button> : null}
     {!partnerOnly && <a className="project-card opportunity-card islamabad-opportunity"
       href={`${wa[0].href}?text=${encodeURIComponent(islamabadMessage)}`} target="_blank" rel="noreferrer">
       <svg className="islamabad-elevation" viewBox="0 0 360 190" fill="none" aria-hidden="true">
